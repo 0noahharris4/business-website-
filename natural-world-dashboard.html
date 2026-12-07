@@ -372,6 +372,123 @@
     .p-card .stock-row select { width: 100%; }
     .form-grid, .stock-grid { grid-template-columns: 1fr; }
   }
+
+  /* ---------- Learn guides ---------- */
+  .lg-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+  .lg-row { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 14px 10px 10px; background: var(--card); }
+  .lg-cover { width: 72px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--leaf-tint); display: grid; place-items: center; font: 700 11px var(--body); color: var(--leaf-dark); text-align: center; padding: 4px; overflow: hidden; }
+  .lg-title { font-weight: 700; }
+  .lg-meta { color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+  .pill.live { background: var(--leaf-tint); color: var(--leaf-dark); }
+  .pill.draft { background: #fff3d6; color: #7a5300; }
+  .pill.removed { background: #f1f1ee; color: var(--muted); }
+  .lg-start { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lg-empty { border: 1.5px dashed var(--line); border-radius: 18px; padding: 28px 20px; text-align: center; color: var(--ink-soft); margin-top: 18px; }
+  .lg-empty b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+
+  .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 14px; }
+  .page { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--paper); border: 1.5px solid var(--line); }
+  .page img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .page .pg-x { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(22,41,30,.78); color: #fff; font: 700 18px/1 var(--body); cursor: pointer; }
+  .page .pg-n { position: absolute; left: 6px; bottom: 6px; background: rgba(255,255,255,.92); border-radius: 999px; font: 700 12px var(--body); padding: 3px 8px; }
+  .page.busy::after { content: "Uploading…"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(251,252,248,.8); font: 600 13px var(--body); color: var(--ink-soft); }
+  .page-add { aspect-ratio: 3 / 4; border-radius: 12px; border: 2px dashed #8fa597; background: #f7faf7; color: var(--leaf); font: 700 14px var(--body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; margin: 0; text-align: center; padding: 8px; }
+  .page-add:hover { background: var(--leaf-tint); }
+  .page-add .hint { font-size: 12.5px; }
+  .ai-list { margin: 14px 0 0; padding: 12px 14px; background: var(--paper); border-radius: 14px; font-size: 14px; color: var(--ink-soft); list-style: none; display: grid; gap: 4px; }
+  .working { display: flex; align-items: center; gap: 10px; color: var(--leaf-dark); font-weight: 600; }
+  .spinner { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--leaf-tint); border-top-color: var(--leaf); animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+  .lg-edit { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+  .lg-edit.no-src { grid-template-columns: minmax(0, 1fr); }
+  .lg-edit > * { min-width: 0; }
+  .cover-row select { width: 100%; min-width: 0; }
+  #lgForm input, #lgForm select, #lgForm textarea { max-width: 100%; box-sizing: border-box; }
+  .src-panel { position: sticky; top: 16px; }
+  .src-main { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: var(--paper); border-radius: 14px; border: 1.5px solid var(--line); display: block; }
+  .src-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .src-thumbs button { width: 56px; height: 72px; padding: 0; border-radius: 8px; overflow: hidden; border: 2px solid var(--line); background: var(--paper); cursor: pointer; }
+  .src-thumbs button[aria-pressed="true"] { border-color: var(--leaf); }
+  .src-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ai-banner { display: flex; gap: 10px; align-items: flex-start; background: #fff7e0; border: 1px solid #f0dca3; color: #6b5310; border-radius: 14px; padding: 12px 14px; font-size: 14.5px; margin-bottom: 4px; }
+  .fmt-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+  .fmt-bar button { border: 1.5px solid var(--line); background: var(--card); border-radius: 10px; font: 700 13.5px var(--body); padding: 7px 12px; cursor: pointer; color: var(--ink); }
+  .fmt-bar button:hover { border-color: var(--leaf); }
+  .fmt-bar .hint { font-size: 13px; }
+  #gBody { min-height: 280px; font-size: 15.5px; }
+  .flags { display: grid; gap: 8px; margin-top: 8px; }
+  .flag { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; border: 1px solid #f0d49a; background: #fffaf0; border-radius: 12px; padding: 10px 12px; font-size: 14.5px; }
+  .flag.done { border-color: var(--line); background: var(--paper); color: var(--muted); }
+  .flag.done .flag-text { text-decoration: line-through; }
+  .flag-kind { font: 700 12px var(--body); padding: 3px 8px; border-radius: 999px; background: #fdebc8; color: #7a4705; white-space: nowrap; }
+  .flag.done .flag-kind { background: #f1f1ee; color: var(--muted); }
+  .cover-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .cover-box { width: 200px; height: 110px; border-radius: 12px; object-fit: cover; background: var(--leaf-tint); display: grid; place-items: center; font: 700 15px var(--display); color: var(--leaf-dark); border: 1.5px solid var(--line); flex: none; overflow: hidden; }
+  img.cover-box { display: block; }
+  .prod-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .prod-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--leaf-tint); color: var(--leaf-dark); border-radius: 999px; padding: 6px 6px 6px 12px; font-weight: 600; font-size: 14px; }
+  .prod-chip button { border: 0; background: none; color: var(--leaf-dark); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font: 700 16px/1 var(--body); }
+  .prod-chip button:hover { background: rgba(35,120,74,.15); }
+  .notify-box { border: 1.5px solid #b9d9c5; background: #f5faf6; border-radius: 16px; padding: 14px 16px; margin-top: 18px; display: grid; grid-template-columns: 1fr 260px; gap: 16px; align-items: start; }
+  .notify-box label.check { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 700; }
+  .notify-box .notif { margin-top: 0; }
+  .lock { background: linear-gradient(160deg, #1f4d36 0%, #23784a 55%, #9fd2ec 100%); border-radius: 18px; padding: 14px 10px; }
+  .lock p { text-align: center; color: #fff; font-size: 12px; font-weight: 600; margin: 0 0 8px; }
+  .check { display: flex; align-items: center; gap: 10px; font-weight: 600; margin: 18px 0 0; }
+  .check input { width: 20px; height: 20px; flex: none; accent-color: var(--leaf); }
+  .lg-status { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; background: var(--paper); border-radius: 14px; padding: 12px 14px; margin-top: 18px; }
+  .lg-status .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--leaf); margin-right: 8px; }
+  .lg-status.off .dot { background: #c9d3cc; }
+
+  /* App preview */
+  .pv-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(22,41,30,.6); display: flex; align-items: flex-start; justify-content: center; gap: 24px; padding: 28px 16px; overflow-y: auto; flex-wrap: wrap; }
+  .pv-phone { width: 360px; height: min(760px, calc(100vh - 56px)); border-radius: 44px; background: #0f1a14; padding: 12px; flex: none; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+  .pv-screen { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
+  .pv-bar { background: var(--sky); padding: 16px 14px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pv-back { color: var(--leaf-dark); font-weight: 700; font-size: 15px; }
+  .pv-tag { background: #fff7e6; color: #6b4300; border: 1px solid #f0d49a; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+  .pv-scroll { flex: 1; overflow-y: auto; }
+  .pv-cover { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .pv-cover.plain { display: grid; place-items: center; background: linear-gradient(135deg, var(--leaf) 0%, #2f9a63 60%, var(--sky-deep) 100%); color: #fff; font: 800 22px var(--display); }
+  .pv-art { padding: 18px 18px 24px; }
+  .pv-meta { color: var(--leaf); font-weight: 700; font-size: 12.5px; }
+  .pv-art h1 { font-size: 25px; line-height: 1.12; margin: 6px 0 8px; }
+  .pv-by { color: var(--ink-soft); font-size: 12.5px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .pv-body { font-size: 15px; line-height: 1.6; }
+  .pv-body p { margin: 12px 0 0; }
+  .pv-body h2 { font-size: 18px; margin: 18px 0 4px; }
+  .pv-body ul { margin: 8px 0 0; padding-left: 20px; }
+  .pv-credit { margin: 14px 0 0; font-size: 12.5px; font-style: italic; color: var(--ink-soft); }
+  .pv-note { margin-top: 14px; background: var(--leaf-tint); border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: var(--leaf-dark); }
+  .pv-shop { margin-top: 16px; }
+  .pv-shop h2 { font-size: 18px; }
+  .pv-prods { display: flex; gap: 10px; overflow-x: auto; padding: 8px 0 4px; }
+  .pv-prod { flex: none; width: 140px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(18,52,38,.08); font-size: 13px; }
+  .pv-prod img, .pv-prod .noimg { width: 140px; height: 90px; object-fit: cover; display: block; background: var(--leaf-tint); }
+  .pv-prod div { padding: 8px; font-weight: 700; line-height: 1.25; }
+  .pv-side { width: 300px; background: var(--card); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: none; }
+  .pv-side h2 { font-size: 22px; }
+  .pv-side p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+
+  @media (max-width: 860px) {
+    .lg-edit { grid-template-columns: minmax(0, 1fr); }
+    .src-panel { position: static; }
+    .src-main { max-height: 360px; }
+    .notify-box { grid-template-columns: 1fr; }
+    .lg-row { grid-template-columns: 64px 1fr; }
+    .lg-row .lg-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+  .lg-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .lg-danger { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .lg-del { color: var(--danger); }
+  .lg-del-confirm { background: #fbece7; }
+  .lg-status.off { color: var(--ink-soft); }
+  .lg-row .lg-title { cursor: pointer; }
+  @media (max-width: 860px) {
+    #lgForm > div[style*="grid-template-columns"], #lgUploadView .stock-grid { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body class="signed-out">
@@ -402,7 +519,7 @@
         <p class="error" id="signinError" role="alert" hidden></p>
         <div class="actions"><button class="btn full" type="submit" id="signinBtn">Sign in</button></div>
       </form>
-      <p class="auth-foot">Owner dashboard: products, ordering, rewards and store alerts</p>
+      <p class="auth-foot">Owner dashboard: products, ordering, rewards, learn guides and store alerts</p>
     </div>
   </div>
 </section>
@@ -427,6 +544,7 @@
       <button class="tab" role="tab" id="tabBtn-insights" data-tab="insights" aria-selected="false">Insights</button>
       <button class="tab" role="tab" id="tabBtn-ordering" data-tab="ordering" aria-selected="false">App ordering <span class="badge" id="pausedBadge" hidden>Paused</span></button>
       <button class="tab" role="tab" id="tabBtn-rewards" data-tab="rewards" aria-selected="false">Rewards</button>
+      <button class="tab" role="tab" id="tabBtn-learn" data-tab="learn" aria-selected="false">Learn</button>
       <button class="tab" role="tab" id="tabBtn-alerts" data-tab="alerts" aria-selected="false">Store alerts</button>
     </nav>
 
@@ -642,6 +760,188 @@
     </div>
 
     <!-- ===== Store alerts (compose) ===== -->
+    <!-- ===== Learn guides ===== -->
+    <div id="tab-learn" hidden>
+      <section class="panel" id="lgListView" aria-labelledby="lg-title">
+        <div class="toolbar">
+          <div>
+            <h1 id="lg-title">Learn guides</h1>
+            <p class="sub">Short educational guides in the app under News › Learn.</p>
+          </div>
+          <div class="lg-start">
+            <button class="btn" type="button" id="lgUploadBtn">Upload a pamphlet</button>
+            <button class="btn ghost" type="button" id="lgWriteBtn">Write it myself</button>
+          </div>
+        </div>
+        <div class="setup-box" id="lgSetup" hidden>Guides need a one-time setup: in Supabase, open the SQL Editor and run <code>shop-backend/learn-guides.sql</code>. Then reload this page.</div>
+        <p class="error" id="lgError" role="alert" hidden></p>
+        <ul class="lg-list" id="lgList"></ul>
+        <div class="lg-empty" id="lgEmpty" hidden>
+          <b>No guides yet</b>
+          Upload photos of a pamphlet and the AI writes a first draft for you to check, or write a guide yourself.
+        </div>
+      </section>
+
+      <section class="panel" id="lgUploadView" aria-labelledby="lg-up-title" hidden>
+        <button class="linkbtn" type="button" data-lg-back>‹ All guides</button>
+        <h1 id="lg-up-title" style="margin-top:8px">Upload a pamphlet</h1>
+        <p class="sub">Take a clear photo of each page, front and back. The AI writes a short guide in its own words, and nothing goes in the app until you've read it and pressed Publish.</p>
+        <div class="setup-box" id="lgAiOff" hidden>AI drafts aren't switched on yet (see LEARN-SETUP.md). You can still add the pages and write the guide yourself while looking at them.</div>
+        <input id="lgFiles" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple class="sr">
+        <div class="pages" id="lgPages"></div>
+        <div class="stock-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
+          <div>
+            <label for="lgBrand">Who made the pamphlet? <span class="hint">optional</span></label>
+            <input id="lgBrand" maxlength="80" placeholder="e.g. Garden of Life">
+          </div>
+          <div>
+            <label for="lgTopicHint">Topic <span class="hint">optional</span></label>
+            <select id="lgTopicHint" style="width:100%"><option value="">Let the AI choose</option></select>
+          </div>
+        </div>
+        <ul class="ai-list">
+          <li>✓ Writes a short guide in plain words, with headings and bullet points</li>
+          <li>✓ Leaves out cure and treatment claims and dosing, and keeps safety warnings</li>
+          <li>✓ Flags anything it couldn't read or that you should double-check</li>
+          <li>✓ Suggests matching products from your shop</li>
+        </ul>
+        <p class="error" id="lgUpError" role="alert" hidden></p>
+        <div class="working" id="lgWorking" role="status" hidden><span class="spinner" aria-hidden="true"></span>Reading the pages and writing a draft. This takes about 20 to 40 seconds…</div>
+        <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <button class="btn" type="button" id="lgDraftBtn" disabled>Write a draft from these pages</button>
+          <button class="linkbtn" type="button" id="lgManualBtn">Skip the AI and write it myself</button>
+        </div>
+      </section>
+
+      <section class="panel" id="lgEditView" aria-labelledby="lg-ed-title" hidden>
+        <button class="linkbtn" type="button" data-lg-back>‹ All guides</button>
+        <h1 id="lg-ed-title" style="margin-top:8px">New guide</h1>
+        <div class="lg-status" id="lgStatus"><span id="lgStatusText"></span></div>
+
+        <div class="lg-edit" id="lgEditGrid" style="margin-top:18px">
+          <aside class="src-panel" id="lgSrc" aria-label="Pamphlet pages">
+            <img class="src-main" id="lgSrcMain" alt="Pamphlet page">
+            <div class="src-thumbs" id="lgSrcThumbs"></div>
+            <p class="hint" style="font-size:13px;margin:8px 0 0">The pamphlet pages, for checking the draft. They're never shown in the app.</p>
+          </aside>
+
+          <form id="lgForm" novalidate>
+            <div class="ai-banner" id="lgAiBanner" hidden><span aria-hidden="true">✎</span><span>Drafted from the pamphlet pages. Read it against the photos, fix anything that's off, and work through the "Please check" list before you publish.</span></div>
+
+            <label for="gTitle">Title</label>
+            <input id="gTitle" maxlength="100" placeholder="What probiotics do for your gut">
+            <span class="count" id="gTitleCount">0 / 100</span>
+
+            <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:0 16px">
+              <div>
+                <label for="gTopic">Topic</label>
+                <select id="gTopic" style="width:100%"></select>
+              </div>
+              <div>
+                <label for="gSummary">Summary <span class="hint">one line on the guide's card</span></label>
+                <input id="gSummary" maxlength="200" placeholder="A quick look at the friendly bacteria in your gut">
+              </div>
+            </div>
+
+            <label for="gCoverMode">Cover photo <span class="hint">shown at the top of the guide</span></label>
+            <div class="cover-row">
+              <div class="cover-box" id="gCoverBox"></div>
+              <div style="display:grid;gap:8px;flex:1 1 220px;min-width:0">
+                <select id="gCoverMode">
+                  <option value="product">Photo of one of your products</option>
+                  <option value="upload">Upload a photo</option>
+                  <option value="plain">No photo (green topic header)</option>
+                </select>
+                <select id="gCoverProd" aria-label="Product for the cover photo"></select>
+                <input id="gCoverFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic" class="sr">
+                <label for="gCoverFile" class="btn ghost small" id="gCoverPick" style="margin:0;justify-self:start">Choose a photo</label>
+              </div>
+            </div>
+
+            <label for="gBody">Guide text</label>
+            <div class="fmt-bar">
+              <button type="button" id="gFmtH">Heading</button>
+              <button type="button" id="gFmtB">• Bullet</button>
+              <span class="hint">Lines starting with ## are headings, lines starting with - are bullets.</span>
+            </div>
+            <textarea id="gBody" maxlength="12000" placeholder="## What they are&#10;Write a few short paragraphs. Leave a blank line between paragraphs.&#10;&#10;## Good to know&#10;- A bullet point&#10;- Another one"></textarea>
+            <span class="count" id="gBodyInfo">About 1 min read</span>
+
+            <div id="lgFlagsWrap" hidden>
+              <label>Please check <span class="hint" id="lgFlagsLeft"></span></label>
+              <div class="flags" id="lgFlags"></div>
+            </div>
+
+            <label for="gProdAdd">Products to show under the guide <span class="hint">up to 6</span></label>
+            <div class="prod-chips">
+              <span id="gProds" class="prod-chips"></span>
+              <select id="gProdAdd" aria-label="Add a product"></select>
+            </div>
+
+            <label for="gCredit">Credit line <span class="hint">optional, shown under the guide</span></label>
+            <input id="gCredit" maxlength="160" placeholder="Based on information from Garden of Life">
+
+            <label class="check"><input type="checkbox" id="gNotice" checked> Show the "for education only" notice at the end</label>
+
+            <div class="notify-box" id="lgNotify">
+              <div>
+                <label class="check"><input type="checkbox" id="gNotify" checked> Send a notification when I publish</label>
+                <div id="lgNotifyFields">
+                  <label for="gNTitle">Notification title</label>
+                  <input id="gNTitle" maxlength="80">
+                  <label for="gNBody">Notification text</label>
+                  <input id="gNBody" maxlength="200">
+                  <p class="hint" style="font-size:13.5px;margin:10px 0 0"><span id="lgAudience">0 phones</span> with guide alerts on. Each guide sends one notification at most, so later edits never send another.</p>
+                </div>
+              </div>
+              <div class="lock" id="lgLock" aria-hidden="true">
+                <p>Lock screen</p>
+                <div class="notif" id="lgNotif">
+                  <div>
+                    <div class="notif-top"><span>Natural World</span><span>now</span></div>
+                    <div class="notif-title" id="lgNPvTitle"></div>
+                    <div class="notif-body" id="lgNPvBody"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="success" id="lgNotified" hidden></p>
+
+            <label class="check" id="lgReadWrap"><input type="checkbox" id="gRead"> I've read this draft and checked it against the pamphlet</label>
+
+            <p class="error" id="lgEdError" role="alert" hidden></p>
+            <div class="success" id="lgEdOk" role="status" hidden></div>
+
+            <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn ghost" type="button" id="lgPreviewBtn">Preview in app</button>
+              <button class="btn ghost" type="button" id="lgSaveBtn">Save draft</button>
+              <button class="btn" type="button" id="lgPublishBtn">Publish</button>
+            </div>
+
+            <div class="confirm" id="lgPubConfirm" hidden>
+              <p id="lgPubText"></p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn" type="button" id="lgPubYes">Publish now</button>
+                <button class="btn ghost" type="button" id="lgPubNo">Keep editing</button>
+              </div>
+            </div>
+
+            <div class="lg-danger" id="lgDanger">
+              <button class="btn ghost small" type="button" id="lgRemoveBtn">Remove from app</button>
+              <button class="linkbtn lg-del" type="button" id="lgDeleteBtn">Delete guide</button>
+            </div>
+            <div class="confirm lg-del-confirm" id="lgDelConfirm" hidden>
+              <p>Delete this guide for good? It comes out of the app, and it can't be undone. To just hide it, use "Remove from app" instead.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn danger" type="button" id="lgDelYes">Delete guide</button>
+                <button class="btn ghost" type="button" id="lgDelNo">Keep it</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
     <div id="tab-alerts" hidden>
     <div class="grid">
       <section class="panel" aria-labelledby="compose-title">
@@ -752,6 +1052,8 @@
   let password = "";
   let subscribers = 0;
   let demoHistory = [];
+  let demoGuides = [];
+  const demoSrc = {};
   const demoStores = [
     { store: "florence", orders_open: true, wait_minutes: 20, pause_message: "", updated_at: null },
     { store: "cincinnati", orders_open: true, wait_minutes: 20, pause_message: "", updated_at: null },
@@ -776,6 +1078,29 @@
         Object.assign(demoRewards, { stamps_for_reward: payload.stamps_for_reward, reward_text: payload.reward_text, earn_rule: payload.earn_rule, updated_at: new Date().toISOString() });
         return { rewards: { ...demoRewards } };
       }
+      if (payload.action === "guides") return { guides: demoGuides, audience: 0, aiReady: false };
+      if (payload.action === "guide_source_upload" || payload.action === "guide_cover_upload") {
+        const path = crypto.randomUUID() + ".jpg", url = "data:image/jpeg;base64," + payload.data;
+        demoSrc[path] = url;
+        return payload.action === "guide_cover_upload" ? { url } : { path, url };
+      }
+      if (payload.action === "guide_draft") throw new Error("AI drafts don't run in demo mode");
+      if (payload.action === "guide_save") {
+        const g = payload.guide, now = new Date().toISOString();
+        let row = demoGuides.find((x) => x.id === g.id);
+        if (!row) { row = { id: crypto.randomUUID(), status: "draft", published_at: null, notified_at: null, recipients: 0, created_at: now }; demoGuides.unshift(row); }
+        Object.assign(row, g, { id: row.id, updated_at: now, cover_url: g.cover_product ? null : g.cover_url, source_photos: (g.source_photos || []).map((path) => ({ path, url: demoSrc[path] || "" })) });
+        return { guide: { ...row } };
+      }
+      if (payload.action === "guide_publish") {
+        const row = demoGuides.find((x) => x.id === payload.id), now = new Date().toISOString();
+        Object.assign(row, { status: "published", published_at: row.published_at || now });
+        const notified = payload.notify === true && !row.notified_at;
+        if (notified) Object.assign(row, { notified_at: now, recipients: 0 });
+        return { guide: { ...row }, notified, sent: 0 };
+      }
+      if (payload.action === "guide_unpublish") { const row = demoGuides.find((x) => x.id === payload.id); row.status = "draft"; return { guide: { ...row } }; }
+      if (payload.action === "guide_delete") { demoGuides = demoGuides.filter((x) => x.id !== payload.id); return { deleted: payload.id }; }
       if (payload.action === "delete") { demoHistory = demoHistory.filter((x) => x.id !== payload.id); return { deleted: payload.id }; }
       const item = { id: Date.now(), title: payload.title, body: payload.body, image_url: payload.image_url, sent_at: new Date().toISOString(), recipients: 0 };
       demoHistory.unshift(item);
@@ -1069,8 +1394,9 @@
     if (name === "aisles") loadAisles();
     if (name === "insights") loadInsights();
     if (name === "ordering" || name === "rewards") loadSettings();
+    if (name === "learn") loadGuides();
   }
-  const TABS = ["products", "aisles", "insights", "ordering", "rewards", "alerts"];
+  const TABS = ["products", "aisles", "insights", "ordering", "rewards", "learn", "alerts"];
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -1850,6 +2176,556 @@
       btn.disabled = false;
       btn.textContent = "Save rewards";
     }
+  });
+
+
+  // =====================================================================
+  // Learn guides
+  // =====================================================================
+  const GUIDE_TOPICS = ["Gut health", "Vitamins and minerals", "Herbs", "Essential oils", "Sleep and stress", "Natural body care", "Food and nutrition", "Shopping tips", "General"];
+  const GUIDE_STATE = { live: "Live in the app", draft: "Draft", removed: "Removed from app" };
+  const FLAG_KIND = { claim: "Health claim", unclear: "Couldn't read", check: "Double-check", safety: "Safety info" };
+  const EDU_NOTICE = "For education only. This isn't medical advice. Talk with your doctor or pharmacist before starting a supplement, especially if you're pregnant, nursing, or take medication.";
+  const MAX_PAGES = 8;
+  let guides = [];
+  let guideAudience = 0;
+  let guideAiReady = false;
+  let cur = null;     // the guide open in the editor
+  let lgPages = [];   // pamphlet pages being uploaded: { url, path, busy }
+  let lgDirty = false;
+  let nTitleTouched = false, nBodyTouched = false;
+
+  const guideState = (g) => (g.status === "published" ? "live" : g.published_at ? "removed" : "draft");
+  const shortDate = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "");
+  const productById = (id) => products.find((p) => p.id === id);
+  const productPhoto = (p) => (p && (p.image_url || BUILT_IN[p.image_key])) || "";
+  const guideProducts = () => products.filter((p) => p.category !== "cbd" && p.active !== false)
+    .sort((a, b) => `${a.brand || ""} ${a.name}`.localeCompare(`${b.brand || ""} ${b.name}`));
+  const prodLabel = (p) => (p.brand ? p.brand + " " : "") + p.name;
+  const readMinutes = (body) => Math.max(1, Math.round(String(body || "").split(/\s+/).filter(Boolean).length / 200));
+  const errText = (ex, what) => (sessionExpired(ex) ? "Your session expired. Sign out and sign in again." : `${what}: ${ex.message || "something went wrong"}`);
+  const toBase64 = (blob) => new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result).split(",")[1]); r.onerror = reject; r.readAsDataURL(blob); });
+  const phones = (n) => `${n} ${n === 1 ? "phone" : "phones"}`;
+  function coverSrc(g) {
+    if (g.cover_product) return productPhoto(productById(g.cover_product));
+    return g.cover_url || "";
+  }
+  function showMsg(id, text) { const el = $(id); el.textContent = text; el.hidden = !text; }
+
+  for (const sel of ["gTopic", "lgTopicHint"]) $(sel).insertAdjacentHTML("beforeend", GUIDE_TOPICS.map((t) => `<option>${esc(t)}</option>`).join(""));
+  $("lgNotif").insertAdjacentHTML("afterbegin", document.querySelector("#tab-alerts .notif-icon").outerHTML);
+
+  function lgView(name) {
+    for (const v of ["List", "Upload", "Edit"]) $("lg" + v + "View").hidden = v !== name;
+    document.querySelector(".tabs").scrollIntoView({ block: "start" });
+  }
+
+  async function loadGuides() {
+    if (!products.length) await loadProducts();
+    try {
+      const res = await callFn({ action: "guides" });
+      guides = res.guides || [];
+      guideAudience = res.audience || 0;
+      guideAiReady = !!res.aiReady;
+      $("lgSetup").hidden = true;
+      showMsg("lgError", "");
+    } catch (ex) {
+      guides = [];
+      if (ex.data && ex.data.setupNeeded) $("lgSetup").hidden = false;
+      else showMsg("lgError", errText(ex, "Couldn't load guides"));
+    }
+    renderGuides();
+  }
+
+  function renderGuides() {
+    const list = $("lgList");
+    list.innerHTML = guides.map((g) => {
+      const st = guideState(g);
+      const src = coverSrc(g);
+      const when = st === "live" ? "Published " + shortDate(g.published_at) : "Updated " + shortDate(g.updated_at);
+      return `<li class="lg-row">
+        ${src ? `<img class="lg-cover" src="${esc(src)}" alt="">` : `<div class="lg-cover">${esc(g.topic || "Guide")}</div>`}
+        <div>
+          <div class="lg-title" data-edit="${esc(g.id)}">${esc(g.title)}</div>
+          <div class="lg-meta"><span class="pill ${st}">${GUIDE_STATE[st]}</span><span>${esc(g.topic || "General")}</span><span>${esc(when)}</span>
+            ${g.notified_at ? `<span>Notification sent to ${phones(g.recipients ?? 0)}</span>` : ""}</div>
+        </div>
+        <div class="lg-actions"><button class="btn ghost small" type="button" data-edit="${esc(g.id)}">${st === "live" ? "Edit" : "Open"}</button></div>
+      </li>`;
+    }).join("");
+    $("lgEmpty").hidden = guides.length > 0 || !$("lgSetup").hidden;
+    list.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => openGuide(guides.find((g) => g.id === b.dataset.edit))));
+  }
+
+  // ---------- Pamphlet upload ----------
+  function startUpload() {
+    lgPages = [];
+    $("lgBrand").value = "";
+    $("lgTopicHint").value = "";
+    showMsg("lgUpError", "");
+    $("lgAiOff").hidden = guideAiReady;
+    $("lgDraftBtn").hidden = !guideAiReady;
+    $("lgManualBtn").textContent = guideAiReady ? "Skip the AI and write it myself" : "Write the guide while looking at these pages";
+    $("lgManualBtn").className = guideAiReady ? "linkbtn" : "btn";
+    renderPages();
+    lgView("Upload");
+  }
+
+  function renderPages() {
+    const wrap = $("lgPages");
+    wrap.innerHTML = lgPages.map((p, i) => `<div class="page${p.busy ? " busy" : ""}">
+        ${p.url ? `<img src="${esc(p.url)}" alt="Page ${i + 1}">` : ""}
+        <span class="pg-n">Page ${i + 1}</span>
+        <button type="button" class="pg-x" data-i="${i}" aria-label="Remove page ${i + 1}">×</button></div>`).join("")
+      + (lgPages.length < MAX_PAGES ? `<label class="page-add" for="lgFiles"><span style="font-size:28px;line-height:1" aria-hidden="true">+</span>${lgPages.length ? "Add another page" : "Add pamphlet photos"}<span class="hint">Front and back, up to ${MAX_PAGES} pages</span></label>` : "");
+    wrap.querySelectorAll(".pg-x").forEach((b) => b.addEventListener("click", () => { lgPages.splice(Number(b.dataset.i), 1); renderPages(); }));
+    const ready = lgPages.some((p) => p.path) && !lgPages.some((p) => p.busy);
+    $("lgDraftBtn").disabled = !ready;
+    $("lgManualBtn").disabled = lgPages.some((p) => p.busy);
+  }
+
+  $("lgFiles").addEventListener("change", async (e) => {
+    const files = [...e.target.files].slice(0, MAX_PAGES - lgPages.length);
+    e.target.value = "";
+    showMsg("lgUpError", "");
+    await Promise.all(files.map(async (file) => {
+      const page = { url: "", path: null, busy: true };
+      lgPages.push(page);
+      renderPages();
+      try {
+        const small = await shrink(file);
+        page.url = small.url;
+        renderPages();
+        const out = await callFn({ action: "guide_source_upload", data: await toBase64(small.blob) });
+        page.path = out.path;
+        page.busy = false;
+      } catch (ex) {
+        lgPages = lgPages.filter((p) => p !== page);
+        showMsg("lgUpError", ex && ex.message ? errText(ex, "Couldn't add a photo") : "Couldn't read one of the photos. Try a JPG or PNG.");
+      }
+      renderPages();
+    }));
+  });
+
+  $("lgDraftBtn").addEventListener("click", async () => {
+    const paths = lgPages.filter((p) => p.path).map((p) => p.path);
+    const btn = $("lgDraftBtn");
+    showMsg("lgUpError", "");
+    btn.disabled = true;
+    $("lgManualBtn").disabled = true;
+    $("lgWorking").hidden = false;
+    try {
+      const { draft } = await callFn({ action: "guide_draft", paths, brand: $("lgBrand").value, topic: $("lgTopicHint").value });
+      const cover = (draft.product_ids || []).find((id) => productPhoto(productById(id)));
+      const { guide } = await callFn({ action: "guide_save", guide: {
+        ...draft, source_photos: paths, show_notice: true, cover_product: cover || null,
+        flags: (draft.flags || []).map((f) => ({ ...f, done: false })),
+      }});
+      guides.unshift(guide);
+      renderGuides();
+      openGuide(guide);
+    } catch (ex) {
+      showMsg("lgUpError", errText(ex, "Couldn't write a draft"));
+    } finally {
+      $("lgWorking").hidden = true;
+      renderPages();
+    }
+  });
+
+  $("lgManualBtn").addEventListener("click", () => {
+    const pages = lgPages.filter((p) => p.path).map((p) => ({ path: p.path, url: p.url }));
+    openGuide(null, { source_photos: pages, topic: $("lgTopicHint").value || "General" });
+  });
+
+  // ---------- Editor ----------
+  function openGuide(g, extra = {}) {
+    cur = g ? JSON.parse(JSON.stringify(g)) : {
+      title: "", summary: "", topic: "General", body: "", credit: "", cover_url: null, cover_product: null,
+      product_ids: [], show_notice: true, source_photos: [], flags: [], status: "draft", ...extra,
+    };
+    cur.source_photos = cur.source_photos || [];
+    cur.flags = cur.flags || [];
+    cur.product_ids = cur.product_ids || [];
+    if (!GUIDE_TOPICS.includes(cur.topic) && cur.topic) $("gTopic").insertAdjacentHTML("afterbegin", `<option>${esc(cur.topic)}</option>`);
+    $("gTitle").value = cur.title || "";
+    $("gTopic").value = cur.topic || "General";
+    $("gSummary").value = cur.summary || "";
+    $("gBody").value = cur.body || "";
+    $("gCredit").value = cur.credit || "";
+    $("gNotice").checked = cur.show_notice !== false;
+    $("gCoverMode").value = cur.cover_product ? "product" : cur.cover_url ? "upload" : (products.some(productPhoto) && !cur.id ? "product" : "plain");
+    fillCoverProducts();
+    if (cur.cover_product) $("gCoverProd").value = cur.cover_product;
+    $("gRead").checked = false;
+    nTitleTouched = nBodyTouched = false;
+    $("gNotify").checked = true;
+    showMsg("lgEdError", "");
+    showMsg("lgEdOk", "");
+    $("lgPubConfirm").hidden = true;
+    $("lgDelConfirm").hidden = true;
+
+    const src = cur.source_photos.filter((s) => s.url);
+    $("lgSrc").hidden = !src.length;
+    $("lgEditGrid").classList.toggle("no-src", !src.length);
+    $("lgSrcThumbs").innerHTML = src.length > 1 ? src.map((s, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="Page ${i + 1}"><img src="${esc(s.url)}" alt=""></button>`).join("") : "";
+    if (src.length) $("lgSrcMain").src = src[0].url;
+    $("lgSrcThumbs").querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => {
+      $("lgSrcMain").src = src[i].url;
+      $("lgSrcThumbs").querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", String(i === j)));
+    }));
+
+    renderCover();
+    renderFlags();
+    renderProdChips();
+    updateCounts();
+    refreshEditor();
+    lgDirty = false;
+    lgView("Edit");
+  }
+
+  // Parts of the editor that change when the guide is saved, published or removed.
+  function refreshEditor() {
+    const st = cur.id ? guideState(cur) : "new";
+    const hasSrc = cur.source_photos.length > 0;
+    $("lg-ed-title").textContent = cur.id ? (st === "live" ? "Edit guide" : "Guide draft") : "New guide";
+    const status = {
+      new: "New guide. Nothing is saved yet.",
+      draft: "Draft. Only you can see it until you publish.",
+      removed: "Removed from the app. It's saved here, so you can put it back any time.",
+      live: `Live in the app since ${shortDate(cur.published_at)}.`,
+    }[st];
+    $("lgStatus").classList.toggle("off", st !== "live");
+    $("lgStatus").innerHTML = `<span><span class="dot"></span>${esc(status)}</span>`;
+    $("lgAiBanner").hidden = !(hasSrc && !cur.published_at);
+    $("lgReadWrap").hidden = !(hasSrc && !cur.published_at);
+    const canNotify = !cur.notified_at && st !== "live";
+    $("lgNotify").hidden = !canNotify;
+    $("lgNotified").hidden = !cur.notified_at;
+    if (cur.notified_at) $("lgNotified").textContent = `Notification sent ${shortDate(cur.notified_at)} to ${phones(cur.recipients ?? 0)}. Edits don't send another.`;
+    $("lgAudience").textContent = phones(guideAudience);
+    $("lgNotifyFields").hidden = !$("gNotify").checked;
+    $("lgLock").hidden = !$("gNotify").checked;
+    $("lgSaveBtn").hidden = st === "live";
+    $("lgPublishBtn").textContent = st === "live" ? "Save changes" : st === "removed" ? "Put back in the app" : "Publish";
+    $("lgRemoveBtn").hidden = st !== "live";
+    $("lgDeleteBtn").hidden = !cur.id;
+    $("lgDanger").hidden = !cur.id;
+    updateNotifPreview();
+  }
+
+  function updateCounts() {
+    $("gTitleCount").textContent = `${$("gTitle").value.length} / 100`;
+    $("gBodyInfo").textContent = `About ${readMinutes($("gBody").value)} min read`;
+  }
+
+  function updateNotifPreview() {
+    const title = $("gTitle").value.trim();
+    if (!nTitleTouched) $("gNTitle").value = title ? `New guide: ${title}`.slice(0, 80) : "";
+    if (!nBodyTouched) $("gNBody").value = $("gSummary").value.trim() || "Read it in the app under News › Learn.";
+    $("lgNPvTitle").textContent = $("gNTitle").value || "New guide: Your title";
+    $("lgNPvBody").textContent = $("gNBody").value;
+  }
+
+  function fillCoverProducts() {
+    const linked = cur.product_ids.map(productById).filter((p) => p && productPhoto(p));
+    const rest = guideProducts().filter((p) => productPhoto(p) && !cur.product_ids.includes(p.id));
+    const opt = (p) => `<option value="${esc(p.id)}">${esc(prodLabel(p))}</option>`;
+    $("gCoverProd").innerHTML = `<option value="">Choose a product…</option>`
+      + (linked.length ? `<optgroup label="Linked to this guide">${linked.map(opt).join("")}</optgroup><optgroup label="All products">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join(""));
+    if (!$("gCoverProd").value && linked.length && !cur.id) $("gCoverProd").value = linked[0].id;
+  }
+
+  function renderCover() {
+    const mode = $("gCoverMode").value;
+    $("gCoverProd").hidden = mode !== "product";
+    $("gCoverPick").hidden = mode !== "upload";
+    let src = "";
+    if (mode === "product") src = productPhoto(productById($("gCoverProd").value));
+    if (mode === "upload") src = cur.cover_url || "";
+    $("gCoverBox").innerHTML = src
+      ? `<img src="${esc(src)}" alt="Cover photo" style="width:100%;height:100%;object-fit:cover;display:block">`
+      : esc(mode === "plain" ? $("gTopic").value : mode === "upload" ? "No photo yet" : "Pick a product");
+    $("gCoverPick").textContent = mode === "upload" && cur.cover_url ? "Choose a different photo" : "Choose a photo";
+  }
+
+  function renderFlags() {
+    const flags = cur.flags;
+    $("lgFlagsWrap").hidden = !flags.length;
+    const left = flags.filter((f) => !f.done).length;
+    $("lgFlagsLeft").textContent = left ? `${left} left` : "all done";
+    $("lgFlags").innerHTML = flags.map((f, i) => `<div class="flag${f.done ? " done" : ""}">
+        <span class="flag-kind">${esc(FLAG_KIND[f.type] || "Double-check")}</span>
+        <span class="flag-text">${esc(f.text)}</span>
+        <button type="button" class="btn ghost small" data-i="${i}" aria-pressed="${!!f.done}">${f.done ? "Undo" : "Done"}</button></div>`).join("");
+    $("lgFlags").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      const f = cur.flags[Number(b.dataset.i)];
+      f.done = !f.done;
+      lgDirty = true;
+      renderFlags();
+    }));
+  }
+
+  function renderProdChips() {
+    $("gProds").innerHTML = cur.product_ids.map((id) => {
+      const p = productById(id);
+      const name = p ? prodLabel(p) : "A product no longer in the shop";
+      return `<span class="prod-chip">${esc(name)}<button type="button" data-id="${esc(id)}" aria-label="Remove ${esc(name)}">×</button></span>`;
+    }).join("");
+    $("gProds").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      cur.product_ids = cur.product_ids.filter((id) => id !== b.dataset.id);
+      lgDirty = true;
+      renderProdChips();
+    }));
+    const options = guideProducts().filter((p) => !cur.product_ids.includes(p.id));
+    const full = cur.product_ids.length >= 6;
+    $("gProdAdd").innerHTML = `<option value="">${full ? "6 products is the most" : "+ Add a product…"}</option>` + (full ? "" : options.map((p) => `<option value="${esc(p.id)}">${esc(prodLabel(p))}</option>`).join(""));
+    $("gProdAdd").disabled = full;
+    const keep = $("gCoverProd").value;
+    fillCoverProducts();
+    $("gCoverProd").value = keep;
+  }
+
+  $("gProdAdd").addEventListener("change", (e) => {
+    if (e.target.value && cur.product_ids.length < 6) cur.product_ids.push(e.target.value);
+    lgDirty = true;
+    renderProdChips();
+  });
+  $("gCoverMode").addEventListener("change", () => { lgDirty = true; renderCover(); });
+  $("gCoverProd").addEventListener("change", () => { lgDirty = true; renderCover(); });
+  $("gTopic").addEventListener("change", renderCover);
+  $("gCoverFile").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    showMsg("lgEdError", "");
+    $("gCoverPick").textContent = "Uploading…";
+    try {
+      const small = await shrink(file);
+      const out = await callFn({ action: "guide_cover_upload", data: await toBase64(small.blob) });
+      cur.cover_url = out.url;
+      lgDirty = true;
+    } catch (ex) {
+      showMsg("lgEdError", ex && ex.message ? errText(ex, "Couldn't upload the cover photo") : "Couldn't read that photo. Try a JPG or PNG.");
+    }
+    renderCover();
+  });
+
+  $("lgForm").addEventListener("input", (e) => {
+    lgDirty = true;
+    if (e.target.id === "gNTitle") nTitleTouched = true;
+    if (e.target.id === "gNBody") nBodyTouched = true;
+    updateCounts();
+    updateNotifPreview();
+    showMsg("lgEdOk", "");
+  });
+  $("lgForm").addEventListener("submit", (e) => e.preventDefault());
+  $("gNotify").addEventListener("change", refreshEditor);
+
+  function prefixLines(prefix) {
+    const ta = $("gBody");
+    const v = ta.value;
+    const start = v.lastIndexOf("\n", ta.selectionStart - 1) + 1;
+    let end = v.indexOf("\n", ta.selectionEnd);
+    if (end < 0) end = v.length;
+    const lines = v.slice(start, end).split("\n");
+    const all = lines.every((l) => l.startsWith(prefix));
+    const next = lines.map((l) => (all ? l.slice(prefix.length) : l.startsWith(prefix) ? l : prefix + l.replace(/^(## |- )/, "")));
+    ta.focus();
+    ta.setRangeText(next.join("\n"), start, end, "end");
+    lgDirty = true;
+    updateCounts();
+  }
+  $("gFmtH").addEventListener("click", () => prefixLines("## "));
+  $("gFmtB").addEventListener("click", () => prefixLines("- "));
+
+  function collectGuide() {
+    const mode = $("gCoverMode").value;
+    return {
+      id: cur.id,
+      title: $("gTitle").value.trim(),
+      summary: $("gSummary").value.trim(),
+      topic: $("gTopic").value,
+      body: $("gBody").value,
+      credit: $("gCredit").value.trim(),
+      cover_product: mode === "product" ? $("gCoverProd").value || null : null,
+      cover_url: mode === "upload" ? cur.cover_url || null : null,
+      product_ids: cur.product_ids,
+      show_notice: $("gNotice").checked,
+      source_photos: cur.source_photos.map((s) => s.path),
+      flags: cur.flags,
+    };
+  }
+
+  function keepGuide(g) {
+    const flags = cur.flags;
+    cur = { ...g, flags: g.flags || flags, source_photos: g.source_photos || [], product_ids: g.product_ids || [] };
+    const i = guides.findIndex((x) => x.id === g.id);
+    if (i >= 0) guides[i] = g; else guides.unshift(g);
+    lgDirty = false;
+    renderGuides();
+    refreshEditor();
+  }
+
+  async function saveGuide() {
+    const { guide } = await callFn({ action: "guide_save", guide: collectGuide() });
+    keepGuide(guide);
+    return guide;
+  }
+
+  function busy(btn, text) {
+    const old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = text;
+    return () => { btn.disabled = false; btn.textContent = old; };
+  }
+
+  $("lgSaveBtn").addEventListener("click", async () => {
+    showMsg("lgEdError", ""); showMsg("lgEdOk", "");
+    if (!$("gTitle").value.trim()) return showMsg("lgEdError", "Give the guide a title first.");
+    const done = busy($("lgSaveBtn"), "Saving…");
+    try {
+      await saveGuide();
+      showMsg("lgEdOk", "Draft saved. It isn't in the app until you publish.");
+    } catch (ex) {
+      showMsg("lgEdError", errText(ex, "Couldn't save"));
+    } finally { done(); refreshEditor(); }
+  });
+
+  $("lgPublishBtn").addEventListener("click", async () => {
+    showMsg("lgEdError", ""); showMsg("lgEdOk", "");
+    $("lgDelConfirm").hidden = true;
+    const g = collectGuide();
+    if (!g.title) return showMsg("lgEdError", "Give the guide a title first.");
+    if (!g.body.trim()) return showMsg("lgEdError", "Add the guide text before publishing.");
+    const left = cur.flags.filter((f) => !f.done).length;
+    if (left) return showMsg("lgEdError", `Work through the "Please check" list first: ${left} ${left === 1 ? "item is" : "items are"} left. Press Done on each one once you've checked it.`);
+    if (!$("lgReadWrap").hidden && !$("gRead").checked) return showMsg("lgEdError", "Tick the box to confirm you've read the draft against the pamphlet.");
+    if (cur.id && guideState(cur) === "live") {
+      const done = busy($("lgPublishBtn"), "Saving…");
+      try {
+        await saveGuide();
+        showMsg("lgEdOk", "Changes saved. People see them the next time they open the guide.");
+      } catch (ex) {
+        showMsg("lgEdError", errText(ex, "Couldn't save"));
+      } finally { done(); refreshEditor(); }
+      return;
+    }
+    const notify = !$("lgNotify").hidden && $("gNotify").checked;
+    $("lgPubText").textContent = `Publish "${g.title}" to Learn in the app?` + (notify
+      ? ` ${phones(guideAudience)} with guide alerts on will get a notification.`
+      : " No notification will be sent.");
+    $("lgPubConfirm").hidden = false;
+    $("lgPubYes").focus();
+  });
+  $("lgPubNo").addEventListener("click", () => { $("lgPubConfirm").hidden = true; });
+  $("lgPubYes").addEventListener("click", async () => {
+    const notify = !$("lgNotify").hidden && $("gNotify").checked;
+    const done = busy($("lgPubYes"), "Publishing…");
+    try {
+      await saveGuide();
+      const res = await callFn({ action: "guide_publish", id: cur.id, notify, notif_title: $("gNTitle").value.trim(), notif_body: $("gNBody").value.trim() });
+      keepGuide(res.guide);
+      $("lgPubConfirm").hidden = true;
+      showMsg("lgEdOk", "Published. It's in the app under News › Learn." + (res.notified ? ` Notification sent to ${phones(res.sent ?? 0)}.` : ""));
+    } catch (ex) {
+      showMsg("lgEdError", errText(ex, "Couldn't publish"));
+    } finally { done(); }
+  });
+
+  $("lgRemoveBtn").addEventListener("click", async () => {
+    showMsg("lgEdError", ""); showMsg("lgEdOk", "");
+    const done = busy($("lgRemoveBtn"), "Removing…");
+    try {
+      const { guide } = await callFn({ action: "guide_unpublish", id: cur.id });
+      keepGuide(guide);
+      showMsg("lgEdOk", "Removed from the app. It's still saved here, so you can put it back any time.");
+    } catch (ex) {
+      showMsg("lgEdError", errText(ex, "Couldn't remove it"));
+    } finally { done(); refreshEditor(); }
+  });
+
+  $("lgDeleteBtn").addEventListener("click", () => { $("lgPubConfirm").hidden = true; $("lgDelConfirm").hidden = false; $("lgDelNo").focus(); });
+  $("lgDelNo").addEventListener("click", () => { $("lgDelConfirm").hidden = true; });
+  $("lgDelYes").addEventListener("click", async () => {
+    const done = busy($("lgDelYes"), "Deleting…");
+    try {
+      await callFn({ action: "guide_delete", id: cur.id });
+      guides = guides.filter((g) => g.id !== cur.id);
+      cur = null;
+      lgDirty = false;
+      renderGuides();
+      lgView("List");
+    } catch (ex) {
+      showMsg("lgEdError", errText(ex, "Couldn't delete it"));
+    } finally { done(); }
+  });
+
+  document.querySelectorAll("[data-lg-back]").forEach((b) => b.addEventListener("click", () => {
+    if (lgDirty && !window.confirm("Leave without saving your changes?")) return;
+    lgDirty = false;
+    lgView("List");
+  }));
+  $("lgUploadBtn").addEventListener("click", startUpload);
+  $("lgWriteBtn").addEventListener("click", () => openGuide(null));
+
+  // ---------- Preview in the app ----------
+  function guideHtml(text) {
+    const out = [];
+    let para = [], list = [];
+    const flushP = () => { if (para.length) out.push(`<p>${esc(para.join(" "))}</p>`); para = []; };
+    const flushL = () => { if (list.length) out.push(`<ul>${list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>`); list = []; };
+    for (const raw of String(text || "").split("\n")) {
+      const line = raw.trim();
+      if (!line) { flushP(); flushL(); continue; }
+      if (line.startsWith("## ")) { flushP(); flushL(); out.push(`<h2>${esc(line.slice(3))}</h2>`); }
+      else if (/^[-•*] /.test(line)) { flushP(); list.push(line.slice(2)); }
+      else { flushL(); para.push(line); }
+    }
+    flushP(); flushL();
+    return out.join("") || `<p style="color:var(--muted)">Your guide text will show here.</p>`;
+  }
+
+  $("lgPreviewBtn").addEventListener("click", () => {
+    const g = collectGuide();
+    const mode = $("gCoverMode").value;
+    const src = mode === "product" ? productPhoto(productById(g.cover_product)) : mode === "upload" ? g.cover_url : "";
+    const prods = g.product_ids.map(productById).filter(Boolean);
+    const opener = document.activeElement;
+    const ov = document.createElement("div");
+    ov.className = "pv-overlay";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-label", "App preview");
+    ov.innerHTML = `<div class="pv-phone"><div class="pv-screen">
+        <div class="pv-bar"><span class="pv-back">‹ Learn</span><span class="pv-tag">Preview</span></div>
+        <div class="pv-scroll">
+          ${src ? `<img class="pv-cover" src="${esc(src)}" alt="">` : `<div class="pv-cover plain">${esc(g.topic)}</div>`}
+          <div class="pv-art">
+            <div class="pv-meta">${esc(g.topic)} · ${readMinutes(g.body)} min read</div>
+            <h1>${esc(g.title || "Untitled guide")}</h1>
+            ${g.summary ? `<div class="pv-by">${esc(g.summary)}</div>` : ""}
+            <div class="pv-body">${guideHtml(g.body)}</div>
+            ${g.credit ? `<p class="pv-credit">${esc(g.credit)}</p>` : ""}
+            ${g.show_notice ? `<div class="pv-note">${esc(EDU_NOTICE)}</div>` : ""}
+            ${prods.length ? `<div class="pv-shop"><h2>Shop this guide</h2><div class="pv-prods">${prods.map((p) => {
+              const img = productPhoto(p);
+              return `<div class="pv-prod">${img ? `<img src="${esc(img)}" alt="">` : `<span class="noimg"></span>`}<div>${esc(p.name)}<br><span style="font-weight:600;color:var(--leaf)">${money(p.price)}</span></div></div>`;
+            }).join("")}</div></div>` : ""}
+          </div>
+        </div>
+      </div></div>
+      <div class="pv-side">
+        <h2>App preview</h2>
+        <p>This is how the guide will look in the app under News › Learn. Scroll inside the phone to read all of it.</p>
+        <p>Previewing doesn't publish or send anything.</p>
+        <button class="btn" type="button" data-close>Close preview</button>
+      </div>`;
+    const close = () => { ov.remove(); document.removeEventListener("keydown", onKey); opener && opener.focus(); };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    ov.addEventListener("click", (e) => { if (e.target === ov || e.target.closest("[data-close]")) close(); });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(ov);
+    ov.querySelector("[data-close]").focus();
   });
 
   // Start
