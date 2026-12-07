@@ -1,0 +1,31 @@
+{
+  "name": "Natural World Dashboard",
+  "short_name": "Natural World",
+  "id": "/natural-world-dashboard.html",
+  "start_url": "/natural-world-dashboard.html",
+  "scope": "/natural-world-dashboard.html",
+  "display": "standalone",
+  "background_color": "#fbfcf8",
+  "theme_color": "#23784a",
+  "description": "Owner dashboard for Natural World Health Foods: products, orders, rewards, Learn guides and store alerts.",
+  "icons": [
+    {
+      "src": "/natural-world-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/natural-world-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/natural-world-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

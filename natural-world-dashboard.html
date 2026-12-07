@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Owner Dashboard | Natural World</title>
+<link rel="manifest" href="/natural-world-dashboard-manifest.json">
+<meta name="theme-color" content="#23784a">
+<meta name="application-name" content="Natural World Dashboard">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -489,6 +495,55 @@
   @media (max-width: 860px) {
     #lgForm > div[style*="grid-template-columns"], #lgUploadView .stock-grid { grid-template-columns: 1fr !important; }
   }
+  /* ---------- Scan rewards (counter) ---------- */
+  .sc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .sc-form { position: relative; margin-top: 18px; }
+  #scanInput { width: 100%; box-sizing: border-box; font: 600 24px/1.2 var(--body); letter-spacing: .06em; padding: 18px 20px 18px 58px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); text-transform: uppercase; }
+  #scanInput:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 4px var(--leaf-tint); background: #fff; }
+  #scanInput::placeholder { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 18px; }
+  .sc-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .sc-ready { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14.5px; color: var(--ink-soft); }
+  .sc-ready .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+  .sc-ready.on .dot { background: #2fb36b; box-shadow: 0 0 0 4px rgba(47,179,107,.18); }
+  .sc-ready button { border: 0; background: none; color: var(--leaf-dark); font: 600 14.5px var(--body); text-decoration: underline; cursor: pointer; padding: 0; }
+  .sc-card { margin-top: 22px; border: 2px solid var(--line); border-radius: 20px; padding: 22px; background: #fff; }
+  .sc-card.flash { animation: scflash .9s ease-out; }
+  @keyframes scflash { from { border-color: var(--leaf); box-shadow: 0 0 0 6px var(--leaf-tint); } to { border-color: var(--line); box-shadow: none; } }
+  .sc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .sc-code { font: 700 26px/1.1 var(--display); letter-spacing: .08em; }
+  .sc-count { font-weight: 700; color: var(--leaf-dark); font-size: 17px; }
+  .sc-stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 8px; margin: 16px 0 6px; max-width: 520px; }
+  .sc-stamp { aspect-ratio: 1; border-radius: 50%; border: 2px dashed var(--line); display: grid; place-items: center; color: #fff; font-size: 17px; }
+  .sc-stamp.on { background: var(--leaf); border: 2px solid var(--leaf); }
+  .sc-stamp.new { animation: scpop .5s ease-out; }
+  @keyframes scpop { 0% { transform: scale(.4); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+  .sc-reward { display: flex; align-items: center; gap: 12px; background: #fff4d6; border: 2px solid #f0c64a; border-radius: 14px; padding: 12px 16px; margin-top: 14px; font-weight: 700; color: #6b4b00; }
+  .sc-reward span { font-size: 24px; }
+  .sc-meta { color: var(--ink-soft); font-size: 14.5px; margin-top: 10px; }
+  .sc-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .sc-actions .btn { font-size: 17px; padding: 14px 22px; }
+  .sc-msg { margin-top: 14px; padding: 12px 16px; border-radius: 12px; font-weight: 600; }
+  .sc-msg.ok { background: var(--leaf-tint); color: var(--leaf-dark); }
+  .sc-msg.warn { background: #fdf0d8; color: #7a4a00; }
+  .sc-msg.err { background: #fbe9e5; color: var(--danger); }
+  .sc-confirm { margin-top: 14px; background: #fff8e6; border: 1.5px solid #f0c64a; border-radius: 14px; padding: 14px 16px; }
+  .sc-confirm p { margin: 0 0 10px; font-weight: 600; }
+  .sc-empty { margin-top: 22px; border: 2px dashed var(--line); border-radius: 20px; padding: 26px; color: var(--ink-soft); text-align: center; }
+  .sc-empty b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+  .sc-opt { margin-top: 16px; }
+  .sc-today h2 { margin: 0 0 4px; font: 700 20px var(--display); }
+  .sc-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .sc-totals div { background: var(--paper); border-radius: 14px; padding: 12px 14px; }
+  .sc-totals b { display: block; font: 700 26px/1.1 var(--display); color: var(--leaf-dark); }
+  .sc-totals span { font-size: 13.5px; color: var(--ink-soft); }
+  .sc-list { list-style: none; margin: 0; padding: 0; }
+  .sc-list li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .sc-list li:first-child { border-top: 0; }
+  .sc-list .what { font-weight: 600; }
+  .sc-list .what.redeem { color: #8a5a00; }
+  .sc-list .when { color: var(--muted); white-space: nowrap; }
+  .sc-help { margin-top: 18px; font-size: 14px; color: var(--ink-soft); }
+  .sc-help b { color: var(--ink); }
 </style>
 </head>
 <body class="signed-out">
@@ -519,7 +574,7 @@
         <p class="error" id="signinError" role="alert" hidden></p>
         <div class="actions"><button class="btn full" type="submit" id="signinBtn">Sign in</button></div>
       </form>
-      <p class="auth-foot">Owner dashboard: products, ordering, rewards, learn guides and store alerts</p>
+      <p class="auth-foot">Owner dashboard: products, ordering, rewards scanning, learn guides and store alerts</p>
     </div>
   </div>
 </section>
@@ -543,6 +598,7 @@
       <button class="tab" role="tab" id="tabBtn-aisles" data-tab="aisles" aria-selected="false">Aisles</button>
       <button class="tab" role="tab" id="tabBtn-insights" data-tab="insights" aria-selected="false">Insights</button>
       <button class="tab" role="tab" id="tabBtn-ordering" data-tab="ordering" aria-selected="false">App ordering <span class="badge" id="pausedBadge" hidden>Paused</span></button>
+      <button class="tab" role="tab" id="tabBtn-scan" data-tab="scan" aria-selected="false">Scan rewards</button>
       <button class="tab" role="tab" id="tabBtn-rewards" data-tab="rewards" aria-selected="false">Rewards</button>
       <button class="tab" role="tab" id="tabBtn-learn" data-tab="learn" aria-selected="false">Learn</button>
       <button class="tab" role="tab" id="tabBtn-alerts" data-tab="alerts" aria-selected="false">Store alerts</button>
@@ -712,6 +768,49 @@
     </div>
 
     <!-- ===== Rewards ===== -->
+    <!-- ===== Scan rewards (counter) ===== -->
+    <div id="tab-scan" hidden>
+      <div class="grid">
+        <section class="panel" aria-labelledby="scan-title">
+          <div class="sc-top">
+            <div>
+              <h1 id="scan-title">Scan a rewards card</h1>
+              <p class="sub">The customer opens Rewards in the Natural World app. Scan the QR code, or type the 8-character code under it.</p>
+            </div>
+            <div class="seg" role="group" aria-label="Which store are you at?" id="scanStore">
+              <button type="button" data-store="florence" aria-pressed="false">Florence</button>
+              <button type="button" data-store="cincinnati" aria-pressed="false">Cincinnati</button>
+            </div>
+          </div>
+
+          <form class="sc-form" id="scanForm" autocomplete="off" novalidate>
+            <label for="scanInput" class="sr">Rewards card code</label>
+            <svg class="sc-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+            <input id="scanInput" maxlength="40" spellcheck="false" autocapitalize="characters" placeholder="Scan a card, or type its code and press Enter">
+          </form>
+          <div class="sc-ready" id="scanReady" role="status"><span class="dot"></span><span id="scanReadyText"></span></div>
+
+          <div id="scanArea">
+            <div class="sc-empty" id="scanEmpty"><b>Ready for the next customer</b>Their stamps and rewards show up here.</div>
+          </div>
+
+          <label class="check sc-opt"><input type="checkbox" id="scanAuto"> Add a stamp as soon as a card is scanned <span class="hint">(this computer only)</span></label>
+          <p class="sc-help"><b>Using a counter scanner?</b> Plug it into this computer and leave this screen open. Most scanners work like a keyboard, so a scan goes straight into the box above.</p>
+        </section>
+
+        <aside class="panel sc-today" aria-labelledby="scan-today-title">
+          <h2 id="scan-today-title">Today at <span id="scanTodayStore">this store</span></h2>
+          <div class="sc-totals">
+            <div><b id="scanStamps">0</b><span>stamps given</span></div>
+            <div><b id="scanRedeemed">0</b><span>rewards used</span></div>
+          </div>
+          <ul class="sc-list" id="scanList"></ul>
+          <p class="sub" id="scanListEmpty" style="margin:6px 0 0">Nothing scanned yet today.</p>
+          <p class="error" id="scanTodayError" role="alert" hidden></p>
+        </aside>
+      </div>
+    </div>
+
     <div id="tab-rewards" hidden>
       <div class="grid">
         <section class="panel" aria-labelledby="rewards-title">
@@ -1053,6 +1152,8 @@
   let subscribers = 0;
   let demoHistory = [];
   let demoGuides = [];
+  const demoMembers = [{ code: "ABCD2345", stamps: 7, rewards: 0, lifetime: 17, lastStampAt: null, lastStore: null }];
+  const demoLog = [];
   const demoSrc = {};
   const demoStores = [
     { store: "florence", orders_open: true, wait_minutes: 20, pause_message: "", updated_at: null },
@@ -1101,6 +1202,29 @@
       }
       if (payload.action === "guide_unpublish") { const row = demoGuides.find((x) => x.id === payload.id); row.status = "draft"; return { guide: { ...row } }; }
       if (payload.action === "guide_delete") { demoGuides = demoGuides.filter((x) => x.id !== payload.id); return { deleted: payload.id }; }
+      if (payload.action === "rewards_scan" || payload.action === "rewards_stamp" || payload.action === "rewards_redeem") {
+        const code = String(payload.code || "").toUpperCase().replace(/^MNW:/, "").replace(/[^A-Z0-9]/g, "");
+        const m = demoMembers.find((x) => x.code === code);
+        const view = () => ({ ...m, stampsForReward: demoRewards.stamps_for_reward, rewardText: demoRewards.reward_text, stampWaitMinutes: 0, history: [] });
+        if (!m) throw new Error("That rewards card wasn't found. In demo mode, try ABCD2345.");
+        if (payload.action === "rewards_stamp") {
+          m.stamps += 1; m.lifetime += 1; m.lastStampAt = new Date().toISOString(); m.lastStore = payload.store;
+          let earned = false;
+          if (m.stamps >= demoRewards.stamps_for_reward) { m.stamps = 0; m.rewards += 1; earned = true; }
+          demoLog.unshift({ action: "stamp", store: payload.store, at: new Date().toISOString(), code });
+          return { card: view(), earned };
+        }
+        if (payload.action === "rewards_redeem") {
+          if (m.rewards < 1) throw new Error("This card doesn't have a reward ready yet.");
+          m.rewards -= 1;
+          demoLog.unshift({ action: "redeem", store: payload.store, at: new Date().toISOString(), code });
+        }
+        return { card: view() };
+      }
+      if (payload.action === "rewards_today") {
+        const rows = demoLog.filter((r) => !payload.store || r.store === payload.store);
+        return { activity: rows, stamps: rows.filter((r) => r.action === "stamp").length, redeemed: rows.filter((r) => r.action === "redeem").length };
+      }
       if (payload.action === "delete") { demoHistory = demoHistory.filter((x) => x.id !== payload.id); return { deleted: payload.id }; }
       const item = { id: Date.now(), title: payload.title, body: payload.body, image_url: payload.image_url, sent_at: new Date().toISOString(), recipients: 0 };
       demoHistory.unshift(item);
@@ -1395,8 +1519,9 @@
     if (name === "insights") loadInsights();
     if (name === "ordering" || name === "rewards") loadSettings();
     if (name === "learn") loadGuides();
+    if (name === "scan") openScanTab();
   }
-  const TABS = ["products", "aisles", "insights", "ordering", "rewards", "learn", "alerts"];
+  const TABS = ["products", "aisles", "insights", "ordering", "scan", "rewards", "learn", "alerts"];
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -2727,6 +2852,221 @@
     document.body.appendChild(ov);
     ov.querySelector("[data-close]").focus();
   });
+
+
+  // =====================================================================
+  // Scan rewards (counter): look up a customer's card, add a stamp, use a reward
+  // =====================================================================
+  const SCAN_STORE_KEY = "mnw_counter_store", SCAN_AUTO_KEY = "mnw_counter_auto";
+  const keep = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: just don't remember */ } },
+  };
+  let scanStore = ["florence", "cincinnati"].includes(keep.get(SCAN_STORE_KEY)) ? keep.get(SCAN_STORE_KEY) : "";
+  let scanCard = null, scanMsg = null, scanBusy = false, scanConfirm = false, scanNewStamp = -1;
+  const scanVisible = () => !$("tab-scan").hidden;
+  const fmtCode = (c) => (c ? `${c.slice(0, 4)} ${c.slice(4)}` : "");
+  const parseCode = (raw) => {
+    const c = String(raw || "").trim().toUpperCase().replace(/^MNW:/, "").replace(/[^A-Z0-9]/g, "");
+    return c.length === 8 ? c : null;
+  };
+  const clockTime = (iso) => new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const whenText = (iso) => {
+    const d = new Date(iso);
+    return d.toDateString() === new Date().toDateString() ? `today at ${clockTime(iso)}` : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  };
+  const scanErr = (ex) => (sessionExpired(ex) ? "Your session expired. Sign out and sign in again." : ex.message || "Something went wrong. Try again.");
+
+  function renderScanStore() {
+    $("scanStore").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.store === scanStore)));
+    $("scanTodayStore").textContent = scanStore ? STORE_INFO[scanStore].short : "this store";
+  }
+  $("scanStore").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    scanStore = b.dataset.store;
+    keep.set(SCAN_STORE_KEY, scanStore);
+    scanMsg = null;
+    renderScanStore();
+    renderScan();
+    loadScanToday();
+    focusScan();
+  }));
+  $("scanAuto").checked = keep.get(SCAN_AUTO_KEY) === "1";
+  $("scanAuto").addEventListener("change", (e) => { keep.set(SCAN_AUTO_KEY, e.target.checked ? "1" : "0"); focusScan(); });
+
+  function focusScan() {
+    if (scanVisible()) setTimeout(() => { $("scanInput").focus({ preventScroll: true }); updateReady(); }, 0);
+  }
+  function updateReady() {
+    const on = document.activeElement === $("scanInput") && document.hasFocus();
+    $("scanReady").classList.toggle("on", on && !!scanStore);
+    $("scanReadyText").innerHTML = !scanStore
+      ? "Choose which store you're at (top right) before giving stamps."
+      : on ? "Ready to scan" : 'Not listening for scans. <button type="button" id="scanWake">Click here to scan</button>';
+    const wake = $("scanWake");
+    if (wake) wake.addEventListener("click", focusScan);
+  }
+  $("scanInput").addEventListener("focus", updateReady);
+  $("scanInput").addEventListener("blur", () => setTimeout(updateReady, 0));
+  window.addEventListener("focus", updateReady);
+  window.addEventListener("blur", updateReady);
+
+  function scanMsgHtml(m) {
+    return m ? `<div class="sc-msg ${m.kind}" role="${m.kind === "err" ? "alert" : "status"}">${esc(m.text)}</div>` : "";
+  }
+
+  function renderScan() {
+    const area = $("scanArea");
+    if (!scanCard) {
+      area.innerHTML = scanMsgHtml(scanMsg) + `<div class="sc-empty"><b>Ready for the next customer</b>Their stamps and rewards show up here.</div>`;
+      return;
+    }
+    const c = scanCard;
+    const dots = Array.from({ length: c.stampsForReward }, (_, i) =>
+      `<span class="sc-stamp${i < c.stamps ? " on" : ""}${i === scanNewStamp ? " new" : ""}">${i < c.stamps ? "✓" : ""}</span>`).join("");
+    const last = c.lastStampAt
+      ? `Last stamp ${whenText(c.lastStampAt)}${c.lastStore && STORE_INFO[c.lastStore] ? " in " + STORE_INFO[c.lastStore].short : ""}`
+      : "No stamps yet";
+    const waiting = c.stampWaitMinutes > 0;
+    area.innerHTML = `<div class="sc-card" id="scanCardBox">
+        <div class="sc-head"><span class="sc-code">${esc(fmtCode(c.code))}</span><span class="sc-count">${c.stamps} of ${c.stampsForReward} stamps</span></div>
+        <div class="sc-stamps" aria-hidden="true">${dots}</div>
+        ${c.rewards > 0 ? `<div class="sc-reward"><span aria-hidden="true">🎉</span>${c.rewards === 1 ? "Reward ready" : c.rewards + " rewards ready"}: ${esc(c.rewardText)}</div>` : ""}
+        <div class="sc-meta">${esc(last)} · ${c.lifetime} ${c.lifetime === 1 ? "stamp" : "stamps"} all time</div>
+        ${scanMsg ? scanMsgHtml(scanMsg) : waiting ? scanMsgHtml({ kind: "warn", text: `Already got a stamp on this visit. The next one is available in ${c.stampWaitMinutes} min.` }) : ""}
+        ${scanConfirm ? `<div class="sc-confirm"><p>Use 1 reward (${esc(c.rewardText)}) now? Take it off their total at the register.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="scanRedeemYes">Yes, use it</button><button class="btn ghost" type="button" id="scanRedeemNo">Not now</button></div></div>` : ""}
+        <div class="sc-actions">
+          <button class="btn" type="button" id="scanStampBtn"${waiting || scanBusy ? " disabled" : ""}>+ Add stamp</button>
+          ${c.rewards > 0 && !scanConfirm ? `<button class="btn ghost" type="button" id="scanRedeemBtn"${scanBusy ? " disabled" : ""}>Use reward</button>` : ""}
+          <button class="btn ghost" type="button" id="scanDone">Next customer</button>
+        </div>
+      </div>`;
+    const on = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", fn); };
+    on("scanStampBtn", () => scanAction("rewards_stamp", c.code));
+    on("scanRedeemBtn", () => { scanConfirm = true; scanMsg = null; renderScan(); $("scanRedeemYes").focus(); });
+    on("scanRedeemNo", () => { scanConfirm = false; renderScan(); focusScan(); });
+    on("scanRedeemYes", () => scanAction("rewards_redeem", c.code));
+    on("scanDone", () => { scanCard = null; scanMsg = null; scanConfirm = false; renderScan(); focusScan(); });
+  }
+
+  function flashCard() {
+    const box = $("scanCardBox");
+    if (!box) return;
+    box.classList.remove("flash");
+    void box.offsetWidth;
+    box.classList.add("flash");
+  }
+
+  async function scanLookup(raw) {
+    const code = parseCode(raw);
+    $("scanInput").value = "";
+    scanConfirm = false;
+    scanNewStamp = -1;
+    if (!code) {
+      scanCard = null;
+      scanMsg = { kind: "err", text: "That isn't a Natural World rewards code. Scan the QR code in the customer's app, or type the 8 letters and numbers under it." };
+      renderScan();
+      return;
+    }
+    if ($("scanAuto").checked && scanStore) return scanAction("rewards_stamp", code, true);
+    scanBusy = true;
+    try {
+      const { card } = await callFn({ action: "rewards_scan", code });
+      scanCard = card;
+      scanMsg = null;
+    } catch (ex) {
+      scanCard = null;
+      scanMsg = { kind: "err", text: scanErr(ex) };
+    } finally {
+      scanBusy = false;
+      renderScan();
+      flashCard();
+      focusScan();
+    }
+  }
+
+  async function scanAction(action, code, fromScan = false) {
+    if (!scanStore) {
+      scanMsg = { kind: "err", text: "Choose which store you're at (top right) first." };
+      renderScan();
+      return;
+    }
+    scanBusy = true;
+    renderScan();
+    try {
+      const res = await callFn({ action, code, store: scanStore });
+      scanCard = res.card;
+      if (action === "rewards_stamp") {
+        scanNewStamp = res.earned ? -1 : res.card.stamps - 1;
+        scanMsg = res.earned
+          ? { kind: "ok", text: `Card full! They earned ${res.card.rewardText}. They can use it now or save it for next time.` }
+          : { kind: "ok", text: `Stamp added: ${res.card.stamps} of ${res.card.stampsForReward}.` };
+      } else {
+        scanMsg = { kind: "ok", text: `Reward used: ${res.card.rewardText}. Remember to take it off their total at the register.` };
+      }
+      loadScanToday();
+    } catch (ex) {
+      if (ex.data && ex.data.card) scanCard = ex.data.card;
+      else if (fromScan) scanCard = null;
+      scanMsg = { kind: ex.data && ex.data.card ? "warn" : "err", text: scanErr(ex) };
+    } finally {
+      scanBusy = false;
+      scanConfirm = false;
+      renderScan();
+      if (fromScan) flashCard();
+      focusScan();
+    }
+  }
+
+  $("scanForm").addEventListener("submit", (e) => { e.preventDefault(); scanLookup($("scanInput").value); });
+
+  // A counter scanner types the code and presses Enter. If the box isn't selected
+  // (someone clicked elsewhere), still catch a fast scan on this screen.
+  let kbBuf = "", kbTime = 0;
+  document.addEventListener("keydown", (e) => {
+    if (!scanVisible() || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.matches("input, textarea, select") || t.isContentEditable)) return;
+    const now = Date.now();
+    if (now - kbTime > 150) kbBuf = "";
+    kbTime = now;
+    if (e.key === "Enter") {
+      if (kbBuf.length >= 8) { e.preventDefault(); scanLookup(kbBuf); }
+      kbBuf = "";
+    } else if (e.key.length === 1) {
+      kbBuf += e.key;
+    }
+  });
+
+  async function loadScanToday() {
+    if (!scanStore) {
+      $("scanStamps").textContent = "0";
+      $("scanRedeemed").textContent = "0";
+      $("scanList").innerHTML = "";
+      $("scanListEmpty").hidden = false;
+      return;
+    }
+    try {
+      const r = await callFn({ action: "rewards_today", store: scanStore });
+      $("scanStamps").textContent = r.stamps;
+      $("scanRedeemed").textContent = r.redeemed;
+      $("scanList").innerHTML = (r.activity || []).slice(0, 25).map((a) =>
+        `<li><span><span class="what ${a.action}">${a.action === "stamp" ? "Stamp" : "Reward used"}</span> · ${esc(fmtCode(a.code))}</span><span class="when">${clockTime(a.at)}</span></li>`).join("");
+      $("scanListEmpty").hidden = (r.activity || []).length > 0;
+      $("scanTodayError").hidden = true;
+    } catch (ex) {
+      $("scanTodayError").textContent = scanErr(ex);
+      $("scanTodayError").hidden = false;
+    }
+  }
+  setInterval(() => { if (scanVisible() && document.visibilityState === "visible") loadScanToday(); }, 60_000);
+
+  function openScanTab() {
+    renderScanStore();
+    renderScan();
+    loadScanToday();
+    focusScan();
+  }
 
   // Start
   const saved = load("mnw_pw");
