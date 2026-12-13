@@ -303,6 +303,30 @@
   .a-name { font-weight: 700; }
   .a-meta { color: var(--muted); font-size: 13.5px; }
   .a-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: flex-end; align-items: center; }
+  .a-pos { display: inline-block; min-width: 26px; padding: 1px 8px; margin-right: 6px; border-radius: 999px; background: var(--leaf-tint); color: var(--leaf-dark); font-size: 12.5px; font-weight: 700; text-align: center; }
+  .linkbtn.del { color: var(--danger); }
+  .a-confirm { grid-column: 1 / -1; background: #fdf6f4; border: 1.5px solid #efd3cb; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+  .a-confirm p { margin: 0 0 10px; }
+  .a-confirm .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; }
+  .a-confirm select { min-width: 220px; }
+  .pos-note { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--leaf-dark); background: var(--leaf-tint); border-radius: 10px; padding: 8px 11px; }
+  .pos-note.muted { color: var(--ink-soft); background: var(--paper); border: 1px solid var(--line); }
+  .pos-note b { font-weight: 700; }
+  .picks { border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; margin: 6px 0 18px; background: linear-gradient(180deg, #f3faf5, #fff); }
+  .picks-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .picks h2 { font: 800 19px/1.2 var(--display); margin: 0; }
+  .picks .sub { margin: 4px 0 12px; font-size: 14.5px; color: var(--ink-soft); }
+  .pick-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .pick { display: grid; grid-template-columns: 150px 44px 1fr auto; gap: 12px; align-items: center; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 12px; }
+  .pick .p-thumb { width: 44px; height: 44px; font-size: 10px; }
+  .pick-pos { font-weight: 700; color: var(--leaf-dark); font-size: 14px; white-space: nowrap; }
+  .pick-pos .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--leaf); color: #fff; margin-right: 6px; font-size: 13px; }
+  .pick-btns { display: flex; gap: 6px; align-items: center; }
+  .arrow { width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 17px; cursor: pointer; color: var(--leaf-dark); }
+  .arrow:hover:not(:disabled) { border-color: var(--leaf); }
+  .arrow:disabled { opacity: .35; cursor: default; }
+  .picks .caveat { margin: 12px 0 0; font-size: 13.5px; color: #8a5a12; background: #fff6e5; border-radius: 10px; padding: 8px 11px; }
+  @media (max-width: 560px) { .pick { grid-template-columns: 44px 1fr; } .pick-pos { grid-column: 1 / -1; } .pick-btns { grid-column: 1 / -1; } }
   .aisle-form { border: 2px solid var(--leaf); border-radius: 18px; padding: 18px; margin-top: 16px; background: var(--card); }
   .aisle-form h3 { font: 800 19px/1.2 var(--display); margin: 0; }
   .new-aisle { background: var(--leaf-tint); border-radius: 14px; padding: 14px; margin-top: 10px; }
@@ -711,7 +735,7 @@
               </div>
             </div>
             <div><label for="pSku">SKU <span class="hint">(optional)</span></label><input id="pSku" maxlength="60" placeholder="From your register"></div>
-            <div><label for="pSort">Sort order <span class="hint">(lower shows first)</span></label><input id="pSort" inputmode="numeric" placeholder="0"></div>
+            <div><label for="pSort">Display order <span class="hint">(1 = shown first in its aisle)</span></label><input id="pSort" inputmode="numeric" placeholder="1" aria-describedby="pSortNote"><p class="pos-note" id="pSortNote" aria-live="polite"></p></div>
             <div class="wide"><label for="pDesc">Description <span class="hint">(optional)</span></label><textarea id="pDesc" maxlength="600" style="min-height:80px"></textarea></div>
             <div class="wide">
               <label>Photo</label>
@@ -754,6 +778,13 @@
           </div>
           <button class="btn" type="button" id="addProduct">+ Add product</button>
         </div>
+        <div class="picks" id="picksBox" aria-labelledby="picks-title">
+          <div class="picks-head"><h2 id="picks-title">Home screen: This week's picks</h2><span class="saved-note" role="status" id="picksNote"></span></div>
+          <p class="sub">The order customers see on the app's Home screen. Use the arrows to move a product up or down. To add one, edit the product and check <b>Feature on the Home screen</b>.</p>
+          <ul class="pick-list" id="pickList"></ul>
+          <p class="caveat" id="picksCaveat" hidden>Heads-up: moving a product here also moves it in its aisle, because both use the same Display order number.</p>
+          <p class="error" id="picksError" role="alert" hidden></p>
+        </div>
         <div class="toolbar">
           <input id="pSearch" class="p-search" placeholder="Search name, brand or SKU" aria-label="Search products">
           <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -786,7 +817,7 @@
         <div class="toolbar">
           <div>
             <h1 id="aisles-title">Aisles</h1>
-            <p class="sub">The aisles customers browse on the app's Home screen and in Shop. Add your own, change a photo, or hide one you don't use. An aisle shows in the app once it has a product.</p>
+            <p class="sub">The aisles customers browse on the app's Home screen and in Shop. Add your own, change a photo, set the order, or hide or remove one you don't use. An aisle shows in the app once it has a product.</p>
           </div>
           <button class="btn" type="button" id="addAisle">+ Add aisle</button>
         </div>
@@ -796,7 +827,7 @@
           <h3 id="af-title">Add an aisle</h3>
           <div class="form-grid">
             <div><label for="afName">Name</label><input id="afName" maxlength="40" required placeholder="Seasonal"></div>
-            <div><label for="afSort">Position <span class="hint">(lower shows first)</span></label><input id="afSort" inputmode="numeric" placeholder="10"></div>
+            <div><label for="afSort">Position in the app</label><select id="afSort" style="width:100%" aria-describedby="afSortNote"></select><p class="pos-note" id="afSortNote" aria-live="polite"></p></div>
             <div class="wide"><label for="afBlurb">Short description <span class="hint">(optional, shown at the top of the aisle in Shop)</span></label><input id="afBlurb" maxlength="140" placeholder="Holiday gifts and seasonal favorites."></div>
             <div class="wide">
               <label>Photo</label>
@@ -1274,6 +1305,16 @@
   let demoHistory = [];
   let demoGuides = [];
   const demoOrders = [{ id: 1, order_no: "F-1042", store: "florence", customer_name: "Sample customer", phone: "(859) 555-0142", note: "", items: [{ id: "probiotics", name: "Dr. Formulated Probiotics", brand: "Garden of Life", size: "30 capsules", price: 39.99, qty: 1, stock: "in" }], item_count: 1, subtotal: 39.99, has_low_stock: false, status: "new", created_at: new Date(Date.now() - 6 * 60000).toISOString(), ready_at: null, closed_at: null }];
+  let demoAisles = [["supplements", "Vitamins and supplements"], ["produce", "Organic produce"], ["superfoods", "Protein and superfoods"],
+    ["body", "Natural body care"], ["oils", "Essential oils"], ["grocery", "Natural groceries"], ["home", "Sage and home"]]
+    .map(([id, name], i) => ({ id, name, blurb: "", image_url: null, sort: i + 1, active: true, built_in: true }))
+    .concat({ id: "seasonal", name: "Seasonal", blurb: "", image_url: null, sort: 8, active: true, built_in: false },
+            { id: "other", name: "Other", blurb: "", image_url: null, sort: 99, active: true, built_in: true });
+  const demoStock = { florence: "in", cincinnati: "in" };
+  let demoProducts = [["probiotics", "Dr. Formulated Probiotics", "supplements", 1, true], ["omega", "Focus Support Omega Blend", "supplements", 2, false],
+    ["magnesium", "Neuro-Mag Magnesium L-Threonate", "supplements", 3, true], ["greens", "Organic SuperGreens Energizer", "superfoods", 1, true],
+    ["protein", "Organic Creamy Protein", "superfoods", 2, false], ["cocoa", "Holiday Cocoa Blend", "seasonal", 1, false], ["candle", "Pine Soy Candle", "seasonal", 2, false]]
+    .map(([id, name, category, sort, featured], i) => ({ id, name, brand: "", size: "", price: 19.99, category, sku: null, sort, description: "", image_url: null, featured, active: true, stock: { ...demoStock } }));
   const demoMembers = [{ code: "ABCD2345", stamps: 7, rewards: 0, lifetime: 17, lastStampAt: null, lastStore: null }];
   const demoLog = [];
   const demoSrc = {};
@@ -1362,6 +1403,28 @@
         const o = demoOrders.find((x) => x.id === Number(payload.id));
         if (o) { o.status = payload.status; if (payload.status === "ready") o.ready_at = new Date().toISOString(); else o.closed_at = new Date().toISOString(); }
         return { ok: true, status: payload.status, notified: payload.status === "ready" };
+      }
+      if (payload.action === "products") return { products: demoProducts.map((p) => ({ ...p })).sort(byAppOrder) };
+      if (payload.action === "product_save") {
+        const p = payload.product; let row = demoProducts.find((x) => x.id === p.id);
+        if (!row) { row = { id: "demo-" + Date.now() }; demoProducts.push(row); }
+        Object.assign(row, p, { id: row.id, sort: Math.round(Number(p.sort) || 0), price: Number(p.price) });
+        return { product: { ...row } };
+      }
+      if (payload.action === "product_delete") { demoProducts = demoProducts.filter((x) => x.id !== payload.id); return { deleted: payload.id }; }
+      if (payload.action === "product_stock") { const p = demoProducts.find((x) => x.id === payload.id); p.stock = { ...p.stock, [payload.store]: payload.stock }; return { stock: p.stock }; }
+      if (payload.action === "aisles") return { aisles: demoAisles.map((a) => ({ ...a, products: demoProducts.filter((p) => p.category === a.id).length })) };
+      if (payload.action === "aisle_save") {
+        const a = payload.aisle; let row = demoAisles.find((x) => x.id === a.id);
+        if (!row) { row = { id: a.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), built_in: false, sort: 9 }; demoAisles.push(row); }
+        Object.assign(row, { name: a.name, blurb: a.blurb || "", image_url: a.image_url || null }, typeof a.active === "boolean" ? { active: a.active } : {}, a.sort !== undefined ? { sort: Number(a.sort) } : {});
+        return { aisle: { ...row } };
+      }
+      if (payload.action === "aisle_delete") {
+        const a = demoAisles.find((x) => x.id === payload.id);
+        if (a.built_in) throw new Error("Built-in aisles can't be removed, but you can hide them.");
+        if (demoProducts.some((p) => p.category === a.id)) throw new Error("Move its products to another aisle first.");
+        demoAisles = demoAisles.filter((x) => x.id !== payload.id); return { deleted: payload.id };
       }
       if (payload.action === "delete") { demoHistory = demoHistory.filter((x) => x.id !== payload.id); return { deleted: payload.id }; }
       const item = { id: Date.now(), title: payload.title, body: payload.body, image_url: payload.image_url, sent_at: new Date().toISOString(), recipients: 0 };
@@ -1704,7 +1767,71 @@
     return src ? `<img class="p-thumb" src="${esc(src)}" alt="">` : `<span class="p-thumb">No photo</span>`;
   };
 
+  // ---- Home screen: This week's picks ----
+  // The Home screen lists featured products in the same order the app uses everywhere: display order, then A to Z.
+  const homePicks = () => products.filter((p) => p.active && p.featured).sort(byAppOrder);
+  const productPayload = (p, extra) => ({
+    id: p.id, name: p.name, brand: p.brand, size: p.size, price: p.price, category: p.category, sku: p.sku, sort: p.sort,
+    description: p.description, image_url: p.image_url, active: p.active, featured: p.featured, stock: p.stock,
+    ...extra,
+  });
+  function picksStatus(text, isErr) {
+    $("picksNote").textContent = isErr ? "" : text;
+    $("picksError").textContent = isErr ? text : ""; $("picksError").hidden = !isErr;
+  }
+  function renderPicks() {
+    const picks = homePicks();
+    $("picksCaveat").hidden = picks.length < 2;
+    $("pickList").innerHTML = picks.length ? picks.map((p, i) => `
+      <li class="pick">
+        <span class="pick-pos"><span class="n">${i + 1}</span>${i === 0 ? "Shown first" : i === picks.length - 1 ? "Shown last" : "Shown " + ordWord(i + 1)}</span>
+        ${thumb(p)}
+        <div><div class="p-name">${esc(p.name)}</div><div class="p-sub">${esc(aisleName(p.category))}</div></div>
+        <div class="pick-btns">
+          <button type="button" class="arrow" data-pick-up="${esc(p.id)}" aria-label="Move ${esc(p.name)} up"${i ? "" : " disabled"}>\u2191</button>
+          <button type="button" class="arrow" data-pick-down="${esc(p.id)}" aria-label="Move ${esc(p.name)} down"${i < picks.length - 1 ? "" : " disabled"}>\u2193</button>
+          <button type="button" class="linkbtn del" data-pick-off="${esc(p.id)}">Take off Home</button>
+        </div></li>`).join("") : `<li class="p-sub">No products on the Home screen yet. Edit a product and check <b>Feature on the Home screen</b>.</li>`;
+  }
+  let picksBusy = false;
+  $("pickList").addEventListener("click", async (e) => {
+    const t = e.target.closest("button"); if (!t || picksBusy) return;
+    const picks = homePicks();
+    const id = t.dataset.pickUp || t.dataset.pickDown || t.dataset.pickOff;
+    const i = picks.findIndex((p) => p.id === id); if (i < 0) return;
+    const focusSel = t.dataset.pickUp ? `[data-pick-up="${id}"]` : t.dataset.pickDown ? `[data-pick-down="${id}"]` : null;
+    picksBusy = true; picksStatus("Saving…");
+    $("pickList").querySelectorAll("button").forEach((b) => (b.disabled = true));
+    try {
+      if (t.dataset.pickOff) {
+        const p = picks[i];
+        const res = await callFn({ action: "product_save", product: productPayload(p, { featured: false }) });
+        Object.assign(p, res.product);
+      } else {
+        const j = t.dataset.pickUp ? i - 1 : i + 1;
+        // Swap the two products' Display order numbers (this also moves them in their aisles).
+        const a = picks[i], b = picks[j];
+        let sa = Number(a.sort) || 0, sb = Number(b.sort) || 0;
+        if (sa === sb) sa = j < i ? sb - 1 : sb + 1; else [sa, sb] = [sb, sa];
+        for (const [p, v] of [[a, sa], [b, sb]]) {
+          if ((Number(p.sort) || 0) === v) continue;
+          const res = await callFn({ action: "product_save", product: productPayload(p, { sort: v }) });
+          Object.assign(p, res.product);
+        }
+      }
+      picksBusy = false; renderProducts(); picksStatus("Saved");
+      setTimeout(() => { if ($("picksNote").textContent === "Saved") $("picksNote").textContent = ""; }, 2500);
+      const f = focusSel && document.querySelector(focusSel);
+      if (f && !f.disabled) f.focus();
+    } catch (ex) {
+      picksBusy = false;
+      picksStatus(sessionExpired(ex) ? "Your session expired. Sign out and sign in again." : "Couldn't update the Home screen: " + ex.message, true);
+      loadProducts();
+    }
+  });
+
   function renderProducts() {
+    renderPicks();
     const q = $("pSearch").value.trim().toLowerCase();
     const f = $("pFilter").value;
     const list = products.filter((p) => {
@@ -1783,7 +1910,7 @@
     fillAisleSelects(p?.category || "");
     hideNewAisle();
     $("pSku").value = p?.sku || "";
-    $("pSort").value = p ? String(p.sort ?? 0) : "0";
+    $("pSort").value = p ? String(p.sort ?? 0) : "1";
     $("pDesc").value = p?.description || "";
     $("pStockF").value = p ? stockOf(p, "florence") : "in";
     $("pStockC").value = p ? stockOf(p, "cincinnati") : "in";
@@ -1791,6 +1918,7 @@
     $("pFeatured").checked = !!p?.featured;
     $("productError").hidden = true;
     setEditorPhoto(p?.image_url || null);
+    updateSortNote();
     // Delete (existing products only), with an inline confirmation.
     const del = $("pDeleteBox"); del.innerHTML = "";
     if (p) {
@@ -1812,6 +1940,40 @@
     $("pName").focus({ preventScroll: true });
   }
   function closeEditor() { $("editor").hidden = true; editing = null; pPhoto = null; }
+
+  // ---- Plain-English positions ("1st – shown first") ----
+  const ORD_WORDS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
+  function ordinal(n) {
+    const s = ["th", "st", "nd", "rd"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+  const ordWord = (n) => ORD_WORDS[n - 1] || ordinal(n);
+  const byAppOrder = (a, b) => (Number(a.sort) || 0) - (Number(b.sort) || 0) || String(a.name).localeCompare(String(b.name), undefined, { sensitivity: "base" });
+  const quote = (t) => `\u201c${esc(t)}\u201d`;
+
+  // Where this product will show in the app (same order the app uses: display order, then A to Z).
+  function updateSortNote() {
+    const note = $("pSortNote"); if (!note) return;
+    const raw = $("pSort").value.trim();
+    const cat = $("pCat").value;
+    note.classList.add("muted");
+    if (raw !== "" && !/^-?\d+$/.test(raw)) { note.innerHTML = "Type a whole number, like 1, 2 or 3."; return; }
+    if (!cat || cat === NEW_AISLE) { note.innerHTML = "Choose an aisle to see where this product will show."; return; }
+    if (!$("pActive").checked) { note.innerHTML = "Hidden products don't show in the app. Check <b>Show in the app</b> to place it."; return; }
+    const me = { id: "__me", name: $("pName").value.trim() || "This product", sort: raw === "" ? 0 : Number(raw) };
+    const others = products.filter((p) => p.active && p.category === cat && (!editing || p.id !== editing.id));
+    const list = others.concat(me).sort(byAppOrder);
+    const i = list.indexOf(me), n = i + 1, total = list.length;
+    const aisle = esc(aisleName(cat));
+    let where;
+    if (total === 1) where = `Shown <b>1st (first)</b> in <b>${aisle}</b>. It's the only product there so far.`;
+    else if (n === total) where = `Shown <b>${ordinal(n)} (last)</b> of ${total} in <b>${aisle}</b>.`;
+    else where = `Shown <b>${ordinal(n)} (${ordWord(n)})</b> of ${total} in <b>${aisle}</b>.`;
+    note.classList.remove("muted");
+    note.innerHTML = where;
+  }
+  ["pSort", "pName"].forEach((id) => $(id).addEventListener("input", updateSortNote));
+  ["pCat", "pActive", "pFeatured"].forEach((id) => $(id).addEventListener("change", updateSortNote));
   $("pCancel").addEventListener("click", closeEditor);
 
   $("pPhoto").addEventListener("change", async (e) => {
@@ -1935,25 +2097,86 @@
     } finally { btn.disabled = false; btn.textContent = "Add aisle"; }
   });
 
+  let removing = null; // id of the aisle whose "Remove" confirmation is open
+  function removeBox(a) {
+    const n = a.products || 0, name = quote(a.name);
+    if (a.built_in) return `<div class="a-confirm" role="group" aria-label="Remove ${esc(a.name)}">
+        <p>${name} is one of the app's original aisles, so it can't be deleted for good. Removing it <b>hides it from the app</b>${n ? ` (its ${n} product${n === 1 ? " stays" : "s stay"} in it; use <b>View products</b> to move ${n === 1 ? "it" : "them"})` : ""}. You can bring it back anytime with <b>Show</b>.</p>
+        <div class="actions"><button type="button" class="btn small danger" data-aisle-remove-go="${esc(a.id)}">Remove from app</button>
+        <button type="button" class="btn ghost small" data-aisle-remove-cancel>Cancel</button></div></div>`;
+    if (!n) return `<div class="a-confirm" role="group" aria-label="Remove ${esc(a.name)}">
+        <p>Remove ${name} from the app for good? This can't be undone.</p>
+        <div class="actions"><button type="button" class="btn small danger" data-aisle-remove-go="${esc(a.id)}">Remove aisle</button>
+        <button type="button" class="btn ghost small" data-aisle-remove-cancel>Cancel</button></div></div>`;
+    const targets = sortedAisles().filter((x) => x.id !== a.id);
+    return `<div class="a-confirm" role="group" aria-label="Remove ${esc(a.name)}">
+        <p>${name} has ${n} product${n === 1 ? "" : "s"}. Move ${n === 1 ? "it" : "them"} to another aisle, then remove ${name} for good.</p>
+        <div class="actions"><label for="arTarget" style="margin:0;font-weight:600">Move to</label>
+        <select id="arTarget">${targets.map((x) => `<option value="${esc(x.id)}"${x.id === "other" ? " selected" : ""}>${esc(x.name)}${x.active ? "" : " (hidden)"}</option>`).join("")}</select>
+        <button type="button" class="btn small danger" data-aisle-remove-go="${esc(a.id)}">Move & remove</button>
+        <button type="button" class="btn ghost small" data-aisle-remove-cancel>Cancel</button></div>
+        <p class="error" id="arError" role="alert" hidden></p></div>`;
+  }
   function renderAisles() {
     const list = sortedAisles();
+    let pos = 0;
     $("aisleList").innerHTML = list.map((a) => {
       const n = a.products || 0;
       const where = !a.active ? "Hidden from the app" : n ? "Shows in the app" : "Shows in the app once it has a product";
+      const place = a.id === "other" ? `<span class="a-pos" title="Always shown last">Last</span>` : `<span class="a-pos" title="Position ${pos + 1}: shown ${ordWord(pos + 1)}">${++pos}</span>`;
+      const canRemove = !aislesSetup && a.id !== "other" && !(a.built_in && !a.active);
       return `<li class="aisle-row ${a.active ? "" : "off"}">
         <img class="a-photo" src="${esc(aislePhoto(a))}" alt="">
-        <div><div class="a-name">${esc(a.name)}${a.active ? "" : '<span class="tag off">Hidden</span>'}</div>
+        <div><div class="a-name">${place}${esc(a.name)}${a.active ? "" : '<span class="tag off">Hidden</span>'}</div>
           <div class="a-meta">${n} product${n === 1 ? "" : "s"} · ${where}</div></div>
         <div class="a-actions">
           ${aislesSetup ? "" : `<button type="button" class="linkbtn" data-aisle-edit="${esc(a.id)}">Edit</button>
           <button type="button" class="linkbtn" data-aisle-toggle="${esc(a.id)}">${a.active ? "Hide" : "Show"}</button>`}
           <button type="button" class="linkbtn" data-aisle-products="${esc(a.id)}"${n ? "" : " hidden"}>View products</button>
-        </div></li>`;
+          ${canRemove ? `<button type="button" class="linkbtn del" data-aisle-remove="${esc(a.id)}" aria-expanded="${removing === a.id}">Remove</button>` : ""}
+        </div>
+        ${removing === a.id ? removeBox(a) : ""}</li>`;
     }).join("");
+  }
+  async function removeAisle(a, btn) {
+    const err = () => $("arError") || $("aislesError");
+    const fail = (msg) => { const e = err(); e.textContent = msg; e.hidden = false; btn.disabled = false; btn.textContent = btn.dataset.label; };
+    btn.dataset.label = btn.textContent; btn.disabled = true;
+    try {
+      if (a.built_in) {
+        btn.textContent = "Removing…";
+        const res = await callFn({ action: "aisle_save", aisle: { id: a.id, name: a.name, blurb: a.blurb, image_url: a.image_url, active: false } });
+        Object.assign(a, res.aisle); removing = null; renderAisles(); fillAisleSelects(); return;
+      }
+      if (a.products) {
+        const target = $("arTarget").value;
+        const all = (await callFn({ action: "products" })).products || [];
+        const mine = all.filter((p) => p.category === a.id);
+        for (let i = 0; i < mine.length; i++) {
+          const p = mine[i];
+          btn.textContent = `Moving ${i + 1} of ${mine.length}…`;
+          await callFn({ action: "product_save", product: {
+            id: p.id, name: p.name, brand: p.brand, size: p.size, price: p.price, category: target, sku: p.sku, sort: p.sort,
+            description: p.description, image_url: p.image_url, active: p.active, featured: p.featured, stock: p.stock,
+          }});
+        }
+      }
+      btn.textContent = "Removing…";
+      await callFn({ action: "aisle_delete", id: a.id });
+      removing = null;
+      await loadAisles();
+      if (products.length) await loadProducts();
+    } catch (ex) {
+      fail(sessionExpired(ex) ? "Your session expired. Sign out and sign in again." : "Couldn't remove the aisle: " + ex.message);
+      if (a.products) loadAisles(); // some products may have moved already
+    }
   }
   $("aisleList").addEventListener("click", async (e) => {
     const t = e.target.closest("button"); if (!t) return;
     if (t.dataset.aisleEdit) openAisleForm(aisles.find((a) => a.id === t.dataset.aisleEdit));
+    if (t.dataset.aisleRemove) { removing = removing === t.dataset.aisleRemove ? null : t.dataset.aisleRemove; renderAisles(); const b = document.querySelector(".a-confirm button"); if (b) b.focus(); return; }
+    if (t.hasAttribute("data-aisle-remove-cancel")) { removing = null; renderAisles(); return; }
+    if (t.dataset.aisleRemoveGo) { removeAisle(aisles.find((a) => a.id === t.dataset.aisleRemoveGo), t); return; }
     if (t.dataset.aisleProducts) { showTab("products"); $("pAisleFilter").value = t.dataset.aisleProducts; renderProducts(); }
     if (t.dataset.aisleToggle) {
       const a = aisles.find((x) => x.id === t.dataset.aisleToggle);
@@ -1983,8 +2206,7 @@
     $("af-title").textContent = a ? "Edit aisle" : "Add an aisle";
     $("afName").value = a ? a.name : "";
     $("afBlurb").value = a ? a.blurb || "" : "";
-    $("afSort").value = a ? String(a.sort ?? 0) : "";
-    $("afSort").placeholder = a ? "0" : "After the others";
+    fillAislePositions(a);
     $("afActive").checked = a ? !!a.active : true;
     $("afError").hidden = true;
     setAislePhoto();
@@ -1992,7 +2214,7 @@
     if (a && !a.built_in) {
       const b = document.createElement("button"); b.type = "button"; b.className = "linkbtn"; b.style.color = "var(--danger)"; b.textContent = "Remove aisle";
       b.addEventListener("click", () => {
-        if (a.products) { del.innerHTML = `<span class="h-confirm">Move its ${a.products} product${a.products === 1 ? "" : "s"} to another aisle first, or hide the aisle.</span>`; return; }
+        if (a.products) { del.innerHTML = `<span class="h-confirm">It has ${a.products} product${a.products === 1 ? "" : "s"}. Use <b>Remove</b> in the aisle list to move ${a.products === 1 ? "it" : "them"} and remove the aisle in one step.</span>`; return; }
         del.innerHTML = '<span class="h-confirm">Remove this aisle for good?</span> ';
         const yes = document.createElement("button"); yes.type = "button"; yes.className = "btn small danger"; yes.textContent = "Remove";
         yes.addEventListener("click", async () => {
@@ -2009,6 +2231,35 @@
     $("afName").focus({ preventScroll: true });
   }
   function closeAisleForm() { $("aisleForm").hidden = true; aisleEditing = null; afPhoto = null; }
+
+  // Position menu: "1 – shown first", "2 – shown second"… ("Other" always stays last).
+  const positionList = (a) => sortedAisles().filter((x) => x.id !== "other" && (!a || x.id !== a.id));
+  function fillAislePositions(a) {
+    const sel = $("afSort");
+    if (a && a.id === "other") {
+      sel.innerHTML = `<option value="">Always shown last</option>`; sel.disabled = true; updateAislePosNote(); return;
+    }
+    sel.disabled = false;
+    const others = positionList(a), total = others.length + 1;
+    sel.innerHTML = Array.from({ length: total }, (_, i) => {
+      const n = i + 1;
+      return `<option value="${n}">${n} \u2013 shown ${ordWord(n)}${n === total && total > 1 ? " (last)" : ""}</option>`;
+    }).join("");
+    const cur = a ? sortedAisles().filter((x) => x.id !== "other").findIndex((x) => x.id === a.id) + 1 : total;
+    sel.value = String(cur > 0 ? cur : total);
+    updateAislePosNote();
+  }
+  function updateAislePosNote() {
+    const note = $("afSortNote"), a = aisleEditing && aisleEditing.id ? aisleEditing : null;
+    if (a && a.id === "other") { note.className = "pos-note muted"; note.textContent = '"Other" always shows after the rest.'; return; }
+    const n = Number($("afSort").value), others = positionList(a);
+    const before = others[n - 2], after = others[n - 1];
+    note.className = "pos-note";
+    note.innerHTML = (n === 1 ? "Shown <b>first</b>" : `Shown <b>${ordWord(n)}</b>`) +
+      (before && after ? `, between ${quote(before.name)} and ${quote(after.name)}.` : before ? `, after ${quote(before.name)}.` : after ? `, before ${quote(after.name)}.` : ".") +
+      ` <span class="hint">Hidden aisles and aisles with no products are skipped in the app.</span>`;
+  }
+  $("afSort").addEventListener("change", updateAislePosNote);
   $("afCancel").addEventListener("click", closeAisleForm);
   $("afPhoto").addEventListener("change", async (e) => {
     const file = e.target.files[0]; if (!file) return;
@@ -2025,11 +2276,23 @@
     try {
       let image_url = afImageUrl;
       if (afPhoto) image_url = await uploadProductPhoto(afPhoto);
-      const sort = $("afSort").value.trim();
-      await callFn({ action: "aisle_save", aisle: {
+      const isOther = aisleEditing && aisleEditing.id === "other";
+      const pos = isOther ? null : Number($("afSort").value);
+      const others = isOther ? [] : positionList(aisleEditing && aisleEditing.id ? aisleEditing : null);
+      const res = await callFn({ action: "aisle_save", aisle: {
         id: aisleEditing && aisleEditing.id, name, blurb: $("afBlurb").value, image_url,
-        active: $("afActive").checked, ...(sort !== "" && Number.isFinite(Number(sort)) ? { sort: Number(sort) } : {}),
+        active: $("afActive").checked, ...(isOther ? {} : { sort: pos }),
       }});
+      // Renumber the other aisles 1, 2, 3… around the chosen spot so the app shows them in this order.
+      if (!isOther) {
+        const order = others.slice(); order.splice(pos - 1, 0, res.aisle);
+        for (let i = 0; i < order.length; i++) {
+          const x = order[i];
+          if (x.id === res.aisle.id || Number(x.sort) === i + 1) continue;
+          btn.textContent = "Updating positions…";
+          await callFn({ action: "aisle_save", aisle: { id: x.id, name: x.name, blurb: x.blurb, image_url: x.image_url, active: x.active, sort: i + 1 } });
+        }
+      }
       closeAisleForm();
       await loadAisles();
     } catch (ex) {
