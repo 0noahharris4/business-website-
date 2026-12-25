@@ -747,3 +747,33 @@ textarea:focus {
     font-size: 0.8rem !important;
   }
 }
+
+/* ── AI Automation artwork ── */
+.auto-section { padding-bottom: 20px; }
+.auto-section h2 { line-height: 1.25; }
+.auto-art { display: block; width: 100%; height: auto; overflow: visible; margin-top: 32px; }
+.auto-tall { display: none; }
+.auto-art .n { fill: var(--card); stroke: var(--border); filter: drop-shadow(0 4px 10px rgba(15,23,42,0.06)); }
+.auto-art .i { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.auto-art text { font-family: Inter, system-ui, sans-serif; }
+.auto-art .t { font-size: 17px; font-weight: 700; fill: var(--text); }
+.auto-art .u { font-size: 14px; fill: var(--muted); }
+.auto-art .k { font-size: 18px; font-weight: 800; fill: #fff; text-anchor: middle; }
+.auto-art .c { fill: var(--accent); filter: drop-shadow(0 10px 22px rgba(11,110,253,0.28)); }
+.auto-art .c + .i { stroke: #fff; }
+.auto-art .r { fill: var(--accent-light); stroke: rgba(11,110,253,0.25); stroke-dasharray: 3 9; }
+.auto-art .r2 { fill: none; stroke: var(--accent); stroke-opacity: 0.35; stroke-dasharray: 60 24; }
+.auto-art .w { fill: none; stroke: #c3d7f8; stroke-width: 2; }
+.auto-art .p { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 90; animation: autoFlow 2.8s linear infinite; }
+@keyframes autoFlow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (max-width: 860px) {
+  .auto-wide { display: none; }
+  .auto-tall { display: block; max-width: 420px; margin: 24px auto 0; }
+  .auto-art .t { font-size: 13.5px; }
+  .auto-art .u { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auto-art .p { animation: none; stroke-opacity: 0.5; }
+}
+/* Marks real client apps apart from demos */
+.tag-live { background: #dcfce7; color: #166534; border-color: #86efac; }
