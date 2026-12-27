@@ -538,6 +538,7 @@ function renderHome() {
   const h = new Date().getHours();
   $("#hello").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
   $("#kAll").textContent = sub.all ?? 0;
+  s.newRequests = state.requests.filter((r) => r.status === "new").length; // counted fresh, so finishing a request any way clears it
   const b = $("#reqBadge"); b.textContent = s.newRequests; b.classList.toggle("hidden", !s.newRequests);
   const reqs = state.requests.slice(0, 5);
   $("#homeReqs").innerHTML = reqs.length ? reqs.map((r) => `<div class="it"><div class="ic" style="background:var(--mint-s)">${icon(KIND_ICON[r.kind])}</div>
