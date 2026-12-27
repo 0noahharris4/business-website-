@@ -141,6 +141,9 @@ input[readonly]{background:#F5F7F6;color:var(--muted);cursor:default}
 .dlg h2{font-size:20px}
 .dlg-msg{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.45}
 .dlg-msg p{margin:3px 0 0;color:var(--muted)}
+.savebar{margin-top:16px}
+.savebar.dirty{position:sticky;bottom:14px;z-index:5;background:#FFF4E0;border:1px solid #F0D7A4;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(18,22,24,.14)}
+.savebar.dirty .sub{color:#7A4E0C;font-weight:600;margin:0}
 /* login */
 .login{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(400px,1fr);background:#090C0E;color:#F4F7F5}
 .login .shot{position:relative;overflow:hidden}
@@ -352,7 +355,7 @@ input[readonly]{background:#F5F7F6;color:var(--muted);cursor:default}
     <div class="card" style="margin-top:14px"><h2>Memberships</h2>
         <div class="toggle"><div><b>Membership sign-ups open</b><span>Off: the app says memberships are coming soon</span></div><label class="sw"><input type="checkbox" id="memOpen"><i></i></label></div>
     </div>
-    <div class="row" style="margin-top:16px"><button class="btn" id="saveControls">Save changes</button><span class="sub" id="savedAt"></span></div>
+    <div class="row savebar" id="saveBar"><button class="btn" id="saveControls">Save changes</button><span class="sub" id="savedAt"></span></div>
   </section>
 
   <!-- LEAGUE -->
@@ -520,7 +523,7 @@ function go(tab) {
   $$("[data-page]").forEach((s) => s.classList.toggle("hidden", s.dataset.page !== tab));
   window.scrollTo({ top: 0 });
 }
-$$(".tab").forEach((b) => b.addEventListener("click", () => go(b.dataset.tab)));
+$$(".tab").forEach((b) => b.addEventListener("click", () => { go(b.dataset.tab); if (b.dataset.tab !== "controls" && controlsDirty()) toast("Your App controls changes aren't saved yet.", true); }));
 $$("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
 
 /* ---------- load ---------- */
@@ -649,14 +652,32 @@ $("#sentList").addEventListener("click", async (e) => {
 });
 
 /* ---------- controls ---------- */
-function fillControls() {
+/** True when App controls has edits that haven't been saved. */
+function controlsDirty() {
+  const s = state.stats?.settings; if (!s || !state.controlsReady) return false;
+  return $("#annOn").checked !== !!s.announcement_active || $("#annText").value.trim() !== (s.announcement_text || "") || $("#hoursNote").value.trim() !== (s.hours_note || "")
+    || $("#openBays").checked !== !!s.open_bays_tonight || $("#memOpen").checked !== !!s.membership_open;
+}
+function showDirty() {
+  const d = controlsDirty(), s = state.stats?.settings || {};
+  $("#saveBar").classList.toggle("dirty", d);
+  $("#savedAt").textContent = d ? "Not saved yet. Golfers won't see this until you click Save changes." : s.updated_at ? `Last saved ${when(s.updated_at)}` : "";
+}
+function fillControls(force = false) {
   const s = state.stats.settings || {};
+  if (!force && state.controlsKeep) { showDirty(); return; } // a refresh never wipes edits in progress
+  state.controlsReady = true;
   $("#annOn").checked = !!s.announcement_active; $("#annText").value = s.announcement_text || "";
   $("#openBays").checked = !!s.open_bays_tonight; $("#memOpen").checked = !!s.membership_open; $("#hoursNote").value = s.hours_note || "";
   $("#annText").dispatchEvent(new Event("input")); $("#hoursNote").dispatchEvent(new Event("input"));
-  $("#savedAt").textContent = s.updated_at ? `Last saved ${when(s.updated_at)}` : "";
-  annPrev();
+  annPrev(); state.controlsKeep = false; showDirty();
 }
+["annOn", "annText", "hoursNote", "openBays", "memOpen"].forEach((id) => ["input", "change"].forEach((ev) => $("#" + id).addEventListener(ev, (e) => {
+  // Typing a first banner message turns the banner on, so a saved message is never left hidden by accident.
+  if (id === "annText" && ev === "input" && e.isTrusted && $("#annText").value.trim() && !$("#annOn").checked && !(state.stats?.settings?.announcement_text)) { $("#annOn").checked = true; annPrev(); }
+  state.controlsKeep = controlsDirty(); showDirty();
+})));
+window.addEventListener("beforeunload", (e) => { if (controlsDirty()) { e.preventDefault(); e.returnValue = ""; } });
 function annPrev() { $("#annPrev").textContent = $("#annOn").checked ? ($("#annText").value.trim() || "Your message") : "The banner is hidden."; }
 $("#annText").addEventListener("input", annPrev); $("#annOn").addEventListener("change", annPrev);
 counter($("#annText"), $("#cAnn"), 160); counter($("#hoursNote"), $("#cHours"), 80);
@@ -671,10 +692,10 @@ $("#saveControls").addEventListener("click", async () => {
   const b = $("#saveControls"); busy(b, true, "Saving…");
   try {
     const out = await api("settings_save", { announcement_text: text, announcement_active: $("#annOn").checked, hours_note: note, open_bays_tonight: $("#openBays").checked, membership_open: $("#memOpen").checked });
-    state.stats.settings = { ...out.settings }; fillControls();
+    state.stats.settings = { ...out.settings }; fillControls(true);
     if (wantOpen && !out.settings.membership_open) toast("Sign-ups couldn't be opened yet: the server needs its latest update. Everything else was saved.", true);
     else {
-      toast(DEMO ? "Demo: saved here only." : "Saved. Golfers see it next time they open the app.");
+      toast(DEMO ? "Demo: saved here only." : "Saved. Golfers see it the next time they open the app.");
       if (wantOpen && !wasOpen) askMembersOpen();
     }
   } catch (err) { toast(err.message, true); }
