@@ -255,6 +255,35 @@
   .stock-sel { padding: 6px 8px; font-size: 13.5px; border-radius: 10px; }
   .stock-sel.low { border-color: #e2b46a; background: #fdf1dc; color: #7a4705; }
   .stock-sel.out { border-color: #d9a59a; background: #fbe9e5; color: #8e3524; }
+  .cnt { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; }
+  .cnt button { width: 32px; height: 34px; border: 0; background: none; font: 700 17px/1 var(--body); color: var(--leaf-dark); cursor: pointer; }
+  .cnt button:hover { background: var(--leaf-tint); }
+  .cnt input { width: 46px; height: 34px; padding: 0; border: 0; border-radius: 0; background: none; text-align: center; font: 700 14.5px var(--body); font-variant-numeric: tabular-nums; }
+  .cnt input:focus { box-shadow: inset 0 0 0 2px var(--leaf); }
+  .cnt.low { border-color: #e2b46a; background: #fdf1dc; } .cnt.out { border-color: #d9a59a; background: #fbe9e5; }
+  .cnt-st { display: block; font: 600 12px/1.3 var(--body); color: var(--muted); margin-top: 4px; }
+  .cnt-st.low { color: #7a4705; } .cnt-st.out { color: #8e3524; }
+  .cnt-add { font-size: 12.5px; padding: 4px 0 0; display: block; }
+  .inv-set { border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 18px 0; }
+  .inv-set h2 { margin: 0 0 4px; font-size: 18px; }
+  .inv-rules { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; margin-top: 12px; font-size: 15px; }
+  .inv-rules label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; flex-wrap: wrap; }
+  .inv-rules input { width: 68px; padding: 8px; text-align: center; }
+  .inv-says { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+  .inv-says b { color: var(--ink); }
+  .stk-switch { margin: 0 0 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; }
+  .stk-switch .hint { font-size: 14px; }
+  .stk-card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; }
+  .stk-name { display: block; margin-bottom: 8px; }
+  .stk-card label { margin: 0 0 6px; font-size: 14px; font-weight: 500; }
+  .stk-says { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+  .stk-says b { display: inline-block; margin-left: 4px; padding: 3px 10px; border-radius: 999px; background: #e3f1e7; color: #1b5e38; }
+  .stk-says b.low { background: #fdeccb; color: #7a4a00; }
+  .stk-says b.out { background: #fbe0dc; color: #9b2c1c; }
+  .stk-card [id^="pQtyRow"]:not([hidden]) ~ [id^="pPick"]:not([hidden]) { margin-top: 10px; }
+  .stk-rule { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+  .stk-rule input { width: 76px; display: inline-block; text-align: center; margin: 0 4px; }
+  .stk-rule .linkish { border: 0; background: none; padding: 6px 4px; font: inherit; font-weight: 700; color: var(--leaf); cursor: pointer; }
   .tag { display: inline-block; font: 700 11.5px var(--body); padding: 3px 8px; border-radius: 999px; background: var(--leaf-tint); color: var(--leaf-dark); margin-left: 6px; }
   .tag.off { background: #f1f1ee; color: var(--muted); }
   .linkbtn { background: none; border: 0; padding: 4px 0; font: 600 14px var(--body); color: var(--leaf); cursor: pointer; }
@@ -820,13 +849,26 @@
               </div>
             </div>
             <div class="wide">
-              <label>Stock status</label>
+              <label id="pStockLbl">Stock</label>
+              <div class="switch-row stk-switch" id="pTrackRow" hidden>
+                <div><b id="pTrackLbl">Update stock automatically</b><span class="hint">Enter how many you have, and the app shows Limited stock or Out of stock for you.</span></div>
+                <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="pTrackLbl" id="pTrack"></button></div>
               <div class="stock-grid">
-                <div><label for="pStockF" class="hint">Matt's Natural World (Florence)</label>
-                  <select id="pStockF" style="width:100%"><option value="in">In stock</option><option value="low">Low stock: call to confirm</option><option value="out">Out of stock</option></select></div>
-                <div><label for="pStockC" class="hint">Susan's Natural World (Cincinnati)</label>
-                  <select id="pStockC" style="width:100%"><option value="in">In stock</option><option value="low">Low stock: call to confirm</option><option value="out">Out of stock</option></select></div>
+                <div class="stk-card"><b class="stk-name">Florence (Matt's)</b>
+                  <div id="pQtyRowF" hidden><label for="pQtyF">How many do you have?</label>
+                    <input id="pQtyF" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="How many in Florence"></div>
+                  <p class="stk-says" id="pSaysF" aria-live="polite" hidden></p>
+                  <div id="pPickF"><label for="pStockF" id="pPickLblF">Customers see</label>
+                    <select id="pStockF" style="width:100%"><option value="in">In stock</option><option value="low">Limited stock</option><option value="out">Out of stock</option></select></div></div>
+                <div class="stk-card"><b class="stk-name">Cincinnati (Susan's)</b>
+                  <div id="pQtyRowC" hidden><label for="pQtyC">How many do you have?</label>
+                    <input id="pQtyC" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="How many in Cincinnati"></div>
+                  <p class="stk-says" id="pSaysC" aria-live="polite" hidden></p>
+                  <div id="pPickC"><label for="pStockC" id="pPickLblC">Customers see</label>
+                    <select id="pStockC" style="width:100%"><option value="in">In stock</option><option value="low">Limited stock</option><option value="out">Out of stock</option></select></div></div>
               </div>
+              <p class="stk-rule" id="pLowBox" hidden><span id="pLowText"></span> <button type="button" class="linkish" id="pLowEdit">Change for this product</button>
+                <span id="pLowWrap" hidden>Show Limited stock at <input id="pLowAt" inputmode="numeric" maxlength="4" aria-label="Limited stock number for this product"> or fewer</span></p>
             </div>
           </div>
           <div class="checks">
@@ -857,13 +899,24 @@
           <p class="caveat" id="picksCaveat" hidden>Heads-up: moving a product here also moves it in its aisle, because both use the same Display order number.</p>
           <p class="error" id="picksError" role="alert" hidden></p>
         </div>
+        <form class="inv-set" id="invBox" hidden novalidate>
+          <h2>Automatic stock messages</h2>
+          <p class="sub" style="margin:0">For products with a quantity, the app shows these messages by itself. Customers see the number only if they try to order more than you have.</p>
+          <div class="inv-rules">
+            <label>Show <b>Limited stock</b> at <input id="invLow" inputmode="numeric" maxlength="4" aria-label="Limited stock number"> or fewer</label>
+            <label>Show <b>Out of stock</b> at <input id="invOut" inputmode="numeric" maxlength="4" aria-label="Out of stock number"> or fewer</label>
+            <button class="btn small" type="submit" id="invSave" disabled>Save</button><span class="saved-note" role="status" id="invNote"></span>
+          </div>
+          <p class="error" id="invError" role="alert" hidden></p>
+          <p class="inv-says">App orders lower the quantity for you. Register sales don't, so update the number here after a sale or a delivery.</p>
+        </form>
         <div class="toolbar">
           <input id="pSearch" class="p-search" placeholder="Search name, brand or SKU" aria-label="Search products">
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <select id="pAisleFilter" aria-label="Aisle"><option value="all">All aisles</option></select>
             <select id="pFilter" aria-label="Filter">
               <option value="all">All products</option>
-              <option value="low">Low or out of stock</option>
+              <option value="low">Limited or out of stock</option>
               <option value="hidden">Hidden from the app</option>
             </select>
           </div>
@@ -1405,10 +1458,12 @@
     .concat({ id: "seasonal", name: "Seasonal", blurb: "", image_url: null, sort: 8, active: true, built_in: false },
             { id: "other", name: "Other", blurb: "", image_url: null, sort: 99, active: true, built_in: true });
   const demoStock = { florence: "in", cincinnati: "in" };
+  let demoInv = { low_at: 5, out_at: 0 };
+  const demoFresh = (p) => { for (const s of ["florence", "cincinnati"]) { const q = (p.qty || {})[s]; if (q != null) p.stock = { ...p.stock, [s]: q <= demoInv.out_at ? "out" : q <= (p.low_at || demoInv.low_at) ? "low" : "in" }; } return { ...p, stock: { ...p.stock }, qty: { ...p.qty } }; };
   let demoProducts = [["probiotics", "Dr. Formulated Probiotics", "supplements", 1, true], ["omega", "Focus Support Omega Blend", "supplements", 2, false],
     ["magnesium", "Neuro-Mag Magnesium L-Threonate", "supplements", 3, true], ["greens", "Organic SuperGreens Energizer", "superfoods", 1, true],
     ["protein", "Organic Creamy Protein", "superfoods", 2, false], ["cocoa", "Holiday Cocoa Blend", "seasonal", 1, false], ["candle", "Pine Soy Candle", "seasonal", 2, false]]
-    .map(([id, name, category, sort, featured], i) => ({ id, name, brand: "", size: "", price: 19.99, category, sku: null, sort, description: "", image_url: null, featured, active: true, stock: { ...demoStock } }));
+    .map(([id, name, category, sort, featured], i) => ({ id, name, brand: "", size: "", price: 19.99, category, sku: null, sort, description: "", image_url: null, featured, active: true, stock: { ...demoStock }, low_at: null, qty: [{ florence: 24, cincinnati: 12 }, { florence: 4, cincinnati: 18 }, { florence: 0, cincinnati: 7 }][i] || {} }));
   const demoMembers = [{ code: "ABCD2345", stamps: 7, rewards: 0, lifetime: 17, lastStampAt: null, lastStore: null }];
   const demoLog = [];
   const demoSrc = {};
@@ -1515,13 +1570,19 @@
         if (o) { o.status = payload.status; if (payload.status === "ready") o.ready_at = new Date().toISOString(); else o.closed_at = new Date().toISOString(); }
         return { ok: true, status: payload.status, notified: payload.status === "ready" };
       }
-      if (payload.action === "products") return { products: demoProducts.map((p) => ({ ...p })).sort(byAppOrder) };
+      if (payload.action === "products") return { products: demoProducts.map(demoFresh).sort(byAppOrder), inventory: { ...demoInv } };
       if (payload.action === "product_save") {
         const p = payload.product; let row = demoProducts.find((x) => x.id === p.id);
         if (!row) { row = { id: "demo-" + Date.now() }; demoProducts.push(row); }
-        Object.assign(row, p, { id: row.id, sort: Math.round(Number(p.sort) || 0), price: Number(p.price) });
-        return { product: { ...row } };
+        Object.assign(row, p, { id: row.id, sort: Math.round(Number(p.sort) || 0), price: Number(p.price), qty: { ...(row.qty || {}), ...(p.qty || {}) } });
+        return { product: demoFresh(row) };
       }
+      if (payload.action === "inventory_set" || payload.action === "inventory_adjust") {
+        const p = demoProducts.find((x) => x.id === payload.id); const cur = (p.qty || {})[payload.store];
+        p.qty = { ...p.qty, [payload.store]: payload.action === "inventory_set" ? payload.qty : Math.max(0, (cur || 0) + payload.delta) };
+        return { product: demoFresh(p) };
+      }
+      if (payload.action === "inventory_settings_save") { demoInv = { low_at: payload.low_at, out_at: payload.out_at }; return { inventory: { ...demoInv } }; }
       if (payload.action === "product_delete") { demoProducts = demoProducts.filter((x) => x.id !== payload.id); return { deleted: payload.id }; }
       if (payload.action === "product_stock") { const p = demoProducts.find((x) => x.id === payload.id); p.stock = { ...p.stock, [payload.store]: payload.stock }; return { stock: p.stock }; }
       if (payload.action === "aisles") return { aisles: demoAisles.map((a) => ({ ...a, products: demoProducts.filter((p) => p.category === a.id).length })) };
@@ -1989,12 +2050,13 @@
   let editing = null; // product being edited, or {} for a new one
   let pPhoto = null;  // { blob, url } newly chosen photo
   let pImageUrl = null;
-  const STOCK_LABEL = { in: "In stock", low: "Low stock", out: "Out of stock" };
+  const STOCK_LABEL = { in: "In stock", low: "Limited stock", out: "Out of stock" };
 
   async function loadProducts() {
     try {
       const res = await callFn({ action: "products" });
       products = res.products || [];
+      inventory = res.inventory || null; fillInventory();
       renderProducts();
       $("productsError").hidden = true;
     } catch (ex) {
@@ -2004,6 +2066,140 @@
   }
 
   const stockOf = (p, s) => (p.stock && p.stock[s]) || "in";
+  // ---- Quantity on hand ----
+  let inventory = null; // { low_at, out_at }, or null until the server has it (then everything works as before)
+  const qtyOf = (p, s) => (p && p.qty && p.qty[s] != null ? p.qty[s] : null);
+  const statusFor = (q, low) => (q <= inventory.out_at ? "out" : q <= (low || inventory.low_at) ? "low" : "in");
+  const wholeNum = (v) => (/^\d{1,5}$/.test(String(v).trim()) ? Number(v) : NaN);
+  const adding = new Set(); // "id|store" boxes opened with Add quantity
+  function countCell(p, s) {
+    const q = qtyOf(p, s), city = s === "florence" ? "Florence" : "Cincinnati", v = q == null ? "" : stockOf(p, s);
+    const at = `data-id="${esc(p.id)}" data-store="${s}"`;
+    return `<span class="cnt ${v}">${q == null ? "" : `<button type="button" data-step="-1" ${at} aria-label="One less ${esc(p.name)} in ${city}">\u2212</button>`}<input class="cnt-in" ${at} inputmode="numeric" maxlength="5" value="${q ?? ""}" ${q == null ? 'placeholder="0" style="width:74px"' : ""} aria-label="${city} quantity of ${esc(p.name)}">${q == null ? "" : `<button type="button" data-step="1" ${at} aria-label="One more ${esc(p.name)} in ${city}">+</button>`}</span>
+      <span class="cnt-st ${v}">${q == null ? "Type a number, then Enter" : v === "in" ? "In stock" : v === "low" ? "Limited stock" : "Out of stock"}</span>`;
+  }
+  function stockCell(p, s) {
+    if (!inventory) return stockSelect(p, s);
+    if (qtyOf(p, s) != null || adding.has(p.id + "|" + s)) return countCell(p, s);
+    return stockSelect(p, s) + `<button type="button" class="linkbtn cnt-add" data-addqty="${s}" data-id="${esc(p.id)}" aria-label="Add ${s === "florence" ? "Florence" : "Cincinnati"} quantity for ${esc(p.name)}">Add quantity</button>`;
+  }
+  function productsFail(ex) {
+    $("productsError").textContent = sessionExpired(ex) ? "Your session expired. Sign out and sign in again." : "Couldn't update the quantity: " + ex.message;
+    $("productsError").hidden = false;
+  }
+  const cellFocus = (id, s, pick) => { const el = [...document.querySelectorAll(pick)].find((x) => x.dataset.id === id && x.dataset.store === s && x.offsetParent); if (el) { el.focus(); if (el.select) el.select(); } };
+  // Quick taps on + and − are added up and sent once.
+  const taps = new Map();
+  function step(p, s, d) {
+    const k = p.id + "|" + s, now = qtyOf(p, s) || 0, next = Math.min(99999, Math.max(0, now + d));
+    if (next === now) return;
+    p.qty = { ...p.qty, [s]: next }; p.stock = { ...p.stock, [s]: statusFor(next, p.low_at) };
+    renderProducts(); cellFocus(p.id, s, `[data-step="${d}"]`);
+    const t = taps.get(k) || { delta: 0 }; t.delta += next - now; clearTimeout(t.timer); taps.set(k, t);
+    t.timer = setTimeout(async () => {
+      taps.delete(k); if (!t.delta) return;
+      try {
+        const res = await callFn({ action: "inventory_adjust", id: p.id, store: s, delta: t.delta });
+        if (!taps.has(k)) { const cur = products.find((x) => x.id === p.id); if (cur) { Object.assign(cur, res.product); if (!document.activeElement || !document.activeElement.classList.contains("cnt-in")) renderProducts(); } }
+        $("productsError").hidden = true;
+      } catch (ex) { await loadProducts(); productsFail(ex); }
+    }, 500);
+  }
+  async function setCount(p, s, raw) {
+    const text = String(raw).trim(), was = qtyOf(p, s), k = p.id + "|" + s;
+    const q = text === "" ? null : wholeNum(text);
+    if (Number.isNaN(q)) { productsFail(new Error("use a whole number, like 12.")); renderProducts(); return; }
+    adding.delete(k);
+    if (q === was) { renderProducts(); return; }
+    try {
+      const res = await callFn({ action: "inventory_set", id: p.id, store: s, qty: q });
+      Object.assign(p, res.product); $("productsError").hidden = true; renderProducts();
+    } catch (ex) { renderProducts(); productsFail(ex); }
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest("[data-step],[data-addqty]"); if (!t) return;
+    const p = products.find((x) => x.id === t.dataset.id); if (!p) return;
+    if (t.dataset.addqty) { adding.add(p.id + "|" + t.dataset.addqty); renderProducts(); cellFocus(p.id, t.dataset.addqty, ".cnt-in"); return; }
+    step(p, t.dataset.store, Number(t.dataset.step));
+  });
+  document.addEventListener("change", (e) => {
+    if (!e.target.classList || !e.target.classList.contains("cnt-in")) return;
+    const p = products.find((x) => x.id === e.target.dataset.id); if (p) setCount(p, e.target.dataset.store, e.target.value);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.classList && e.target.classList.contains("cnt-in")) e.target.blur(); });
+
+  // ---- Automatic stock messages (one setting for all products) ----
+  function fillInventory() {
+    $("invBox").hidden = !inventory;
+    if (inventory && document.activeElement !== $("invLow") && document.activeElement !== $("invOut")) { $("invLow").value = inventory.low_at; $("invOut").value = inventory.out_at; $("invSave").disabled = true; }
+  }
+  ["invLow", "invOut"].forEach((id) => $(id).addEventListener("input", () => {
+    $("invSave").disabled = $("invLow").value.trim() === String(inventory.low_at) && $("invOut").value.trim() === String(inventory.out_at);
+    $("invNote").textContent = $("invSave").disabled ? "" : "Not saved yet"; $("invError").hidden = true;
+  }));
+  $("invBox").addEventListener("submit", async (e) => {
+    e.preventDefault(); if ($("invSave").disabled) return;
+    const low = wholeNum($("invLow").value), out = wholeNum($("invOut").value), err = $("invError");
+    const bad = Number.isNaN(low) || Number.isNaN(out) ? "Use whole numbers, like 5 and 0." : low < 1 ? "The Limited stock number has to be 1 or more." : out >= low ? "The Out of stock number has to be lower than the Limited stock number." : "";
+    err.textContent = bad; err.hidden = !bad; if (bad) return;
+    $("invSave").disabled = true; $("invNote").textContent = "Saving\u2026";
+    try {
+      inventory = (await callFn({ action: "inventory_settings_save", low_at: low, out_at: out })).inventory;
+      document.activeElement.blur(); await loadProducts(); $("invNote").textContent = "Saved. The app follows these numbers now.";
+      setTimeout(() => { if ($("invNote").textContent.startsWith("Saved")) $("invNote").textContent = ""; }, 4000);
+    } catch (ex) { $("invNote").textContent = ""; $("invSave").disabled = false; err.textContent = sessionExpired(ex) ? "Your session expired. Sign out and sign in again." : "Couldn't save: " + ex.message; err.hidden = false; }
+  });
+
+  // ---- Quantity boxes in the product form ----
+  let tracking = false, lowOpen = false;
+  function formQty() {
+    const on = !!inventory && tracking;
+    $("pTrackRow").hidden = !inventory; $("pTrack").setAttribute("aria-checked", String(on));
+    const own = wholeNum($("pLowAt").value) || 0;
+    for (const c of ["F", "C"]) {
+      const raw = $("pQty" + c).value.trim(), q = wholeNum(raw), counted = on && raw !== "";
+      $("pQtyRow" + c).hidden = !on; $("pPick" + c).hidden = counted; $("pSays" + c).hidden = !counted;
+      $("pPickLbl" + c).textContent = on ? "No number yet, so customers see" : "Customers see";
+      if (!counted) continue;
+      const v = Number.isNaN(q) ? "" : statusFor(q, own);
+      $("pSays" + c).innerHTML = v ? `Customers see <b class="${v}">${STOCK_LABEL[v]}</b>` : "Use a whole number, like 12.";
+    }
+    $("pLowBox").hidden = !on;
+    if (on) {
+      $("pLowAt").placeholder = inventory.low_at;
+      $("pLowText").hidden = $("pLowEdit").hidden = lowOpen; $("pLowWrap").hidden = !lowOpen;
+      $("pLowText").textContent = `Limited stock shows at ${own || inventory.low_at} or fewer.`;
+    }
+  }
+  ["pQtyF", "pQtyC", "pLowAt"].forEach((id) => $(id).addEventListener("input", formQty));
+  $("pLowEdit").addEventListener("click", () => { lowOpen = true; formQty(); $("pLowAt").focus(); });
+  $("pTrack").addEventListener("click", () => {
+    tracking = !tracking;
+    for (const c of ["F", "C"]) {
+      const box = $("pQty" + c);
+      if (tracking) box.value = box.dataset.kept || "";
+      else { // Off: keep showing what customers see now, and remember the number in case it's switched back on.
+        const q = wholeNum(box.value); box.dataset.kept = box.value;
+        if (box.value.trim() !== "" && !Number.isNaN(q)) $("pStock" + c).value = statusFor(q, wholeNum($("pLowAt").value) || 0);
+        box.value = "";
+      }
+    }
+    formQty(); if (tracking) $("pQtyF").focus();
+  });
+  /** What changed in the quantity boxes, so saving never overwrites a count an app order just lowered. */
+  function formCounts() {
+    if (!inventory) return {};
+    const qty = {}; let msg = "";
+    for (const [c, s] of [["F", "florence"], ["C", "cincinnati"]]) {
+      const raw = $("pQty" + c).value.trim(), q = raw === "" ? null : wholeNum(raw);
+      if (Number.isNaN(q)) msg = "How many you have needs to be a whole number, like 12.";
+      else if (raw !== $("pQty" + c).dataset.was) qty[s] = q;
+    }
+    const lr = $("pLowAt").value.trim(), low = lr === "" ? null : wholeNum(lr);
+    if (Number.isNaN(low) || low === 0) msg = "The Limited stock number has to be 1 or more.";
+    if (msg) throw Object.assign(new Error(msg), { form: true });
+    return { ...(Object.keys(qty).length ? { qty } : {}), ...(lr !== $("pLowAt").dataset.was ? { low_at: low } : {}) };
+  }
   function stockSelect(p, s) {
     const v = stockOf(p, s);
     return `<select class="stock-sel ${v}" data-id="${esc(p.id)}" data-store="${s}" aria-label="${s === "florence" ? "Florence" : "Cincinnati"} stock for ${esc(p.name)}">
@@ -2099,8 +2295,8 @@
             <div class="p-sub">${esc([p.brand, p.size, aisleName(p.category)].filter(Boolean).join(" · "))}</div></td>
         <td class="p-sub">${esc(p.sku || "—")}</td>
         <td>${money(p.price)}</td>
-        <td>${stockSelect(p, "florence")}</td>
-        <td>${stockSelect(p, "cincinnati")}</td>
+        <td>${stockCell(p, "florence")}</td>
+        <td>${stockCell(p, "cincinnati")}</td>
         <td><button type="button" class="linkbtn" data-edit="${esc(p.id)}">Edit</button></td>
       </tr>`).join("");
     $("pCards").innerHTML = list.map((p) => `
@@ -2109,7 +2305,7 @@
         <div><div class="p-name">${esc(p.name)}${p.active ? "" : '<span class="tag off">Hidden</span>'}</div>
           <div class="p-sub">${esc([p.brand, p.size, aisleName(p.category), p.sku ? "SKU " + p.sku : ""].filter(Boolean).join(" · "))}</div>
           <div>${money(p.price)} · <button type="button" class="linkbtn" data-edit="${esc(p.id)}">Edit</button></div></div>
-        <div class="stock-row"><div>Florence<br>${stockSelect(p, "florence")}</div><div>Cincinnati<br>${stockSelect(p, "cincinnati")}</div></div>
+        <div class="stock-row"><div>Florence<br>${stockCell(p, "florence")}</div><div>Cincinnati<br>${stockCell(p, "cincinnati")}</div></div>
       </div>`).join("");
   }
 
@@ -2163,6 +2359,9 @@
     $("pDesc").value = p?.description || "";
     $("pStockF").value = p ? stockOf(p, "florence") : "in";
     $("pStockC").value = p ? stockOf(p, "cincinnati") : "in";
+    for (const [id, v] of [["pQtyF", qtyOf(p, "florence")], ["pQtyC", qtyOf(p, "cincinnati")], ["pLowAt", p ? p.low_at : null]]) { $(id).value = v ?? ""; $(id).dataset.was = $(id).value; $(id).dataset.kept = ""; }
+    tracking = !!($("pQtyF").value || $("pQtyC").value); lowOpen = false;
+    formQty();
     $("pActive").checked = p ? !!p.active : true;
     $("pFeatured").checked = !!p?.featured;
     $("productError").hidden = true;
@@ -2239,6 +2438,8 @@
     if (!$("pName").value.trim()) { err.textContent = "Add a product name."; err.hidden = false; return; }
     if (!Number.isFinite(price) || price < 0 || $("pPrice").value.trim() === "") { err.textContent = "Enter a price, like 39.95."; err.hidden = false; return; }
     if (!$("pCat").value || $("pCat").value === NEW_AISLE) { err.textContent = 'Choose an aisle. If none fits, choose "Other" or add a new aisle.'; err.hidden = false; $("pCat").focus(); return; }
+    let counts;
+    try { counts = formCounts(); } catch (ex) { err.textContent = ex.message; err.hidden = false; return; }
     const btn = $("pSave"); btn.disabled = true; btn.textContent = pPhoto ? "Uploading photo…" : "Saving…";
     try {
       let image_url = pImageUrl;
@@ -2247,7 +2448,7 @@
         id: editing && editing.id, name: $("pName").value, brand: $("pBrand").value, size: $("pSize").value,
         price, category: $("pCat").value, sku: $("pSku").value, sort: $("pSort").value || 0,
         description: $("pDesc").value, image_url, active: $("pActive").checked, featured: $("pFeatured").checked,
-        stock: { florence: $("pStockF").value, cincinnati: $("pStockC").value },
+        stock: { florence: $("pStockF").value, cincinnati: $("pStockC").value }, ...counts,
       }});
       closeEditor();
       await loadProducts();
