@@ -851,18 +851,18 @@
             <div class="wide">
               <label id="pStockLbl">Stock</label>
               <div class="switch-row stk-switch" id="pTrackRow" hidden>
-                <div><b id="pTrackLbl">Update stock automatically</b><span class="hint">Enter how many you have, and the app shows Limited stock or Out of stock for you.</span></div>
+                <div><b id="pTrackLbl">Update stock automatically</b><span class="hint">Enter how many can be ordered in the app, and it shows Limited stock or Out of stock for you.</span></div>
                 <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="pTrackLbl" id="pTrack"></button></div>
               <div class="stock-grid">
                 <div class="stk-card"><b class="stk-name">Florence (Matt's)</b>
-                  <div id="pQtyRowF" hidden><label for="pQtyF">How many do you have?</label>
-                    <input id="pQtyF" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="How many in Florence"></div>
+                  <div id="pQtyRowF" hidden><label for="pQtyF">How many can be ordered in the app?</label>
+                    <input id="pQtyF" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="How many can be ordered in the app, Florence"></div>
                   <p class="stk-says" id="pSaysF" aria-live="polite" hidden></p>
                   <div id="pPickF"><label for="pStockF" id="pPickLblF">Customers see</label>
                     <select id="pStockF" style="width:100%"><option value="in">In stock</option><option value="low">Limited stock</option><option value="out">Out of stock</option></select></div></div>
                 <div class="stk-card"><b class="stk-name">Cincinnati (Susan's)</b>
-                  <div id="pQtyRowC" hidden><label for="pQtyC">How many do you have?</label>
-                    <input id="pQtyC" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="How many in Cincinnati"></div>
+                  <div id="pQtyRowC" hidden><label for="pQtyC">How many can be ordered in the app?</label>
+                    <input id="pQtyC" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="How many can be ordered in the app, Cincinnati"></div>
                   <p class="stk-says" id="pSaysC" aria-live="polite" hidden></p>
                   <div id="pPickC"><label for="pStockC" id="pPickLblC">Customers see</label>
                     <select id="pStockC" style="width:100%"><option value="in">In stock</option><option value="low">Limited stock</option><option value="out">Out of stock</option></select></div></div>
@@ -901,14 +901,14 @@
         </div>
         <form class="inv-set" id="invBox" hidden novalidate>
           <h2>Automatic stock messages</h2>
-          <p class="sub" style="margin:0">For products with a quantity, the app shows these messages by itself. Customers see the number only if they try to order more than you have.</p>
+          <p class="sub" style="margin:0">For products with a quantity, the app shows these messages by itself. Customers see the number only if they try to order more than is available.</p>
           <div class="inv-rules">
             <label>Show <b>Limited stock</b> at <input id="invLow" inputmode="numeric" maxlength="4" aria-label="Limited stock number"> or fewer</label>
             <label>Show <b>Out of stock</b> at <input id="invOut" inputmode="numeric" maxlength="4" aria-label="Out of stock number"> or fewer</label>
             <button class="btn small" type="submit" id="invSave" disabled>Save</button><span class="saved-note" role="status" id="invNote"></span>
           </div>
           <p class="error" id="invError" role="alert" hidden></p>
-          <p class="inv-says">App orders lower the quantity for you. Register sales don't, so update the number here after a sale or a delivery.</p>
+          <p class="inv-says">These numbers are for mobile orders only. Each app order lowers the number for you. If an item sells out in the store, set it to 0.</p>
         </form>
         <div class="toolbar">
           <input id="pSearch" class="p-search" placeholder="Search name, brand or SKU" aria-label="Search products">
@@ -2192,7 +2192,7 @@
     const qty = {}; let msg = "";
     for (const [c, s] of [["F", "florence"], ["C", "cincinnati"]]) {
       const raw = $("pQty" + c).value.trim(), q = raw === "" ? null : wholeNum(raw);
-      if (Number.isNaN(q)) msg = "How many you have needs to be a whole number, like 12.";
+      if (Number.isNaN(q)) msg = "The number for app orders needs to be a whole number, like 12.";
       else if (raw !== $("pQty" + c).dataset.was) qty[s] = q;
     }
     const lr = $("pLowAt").value.trim(), low = lr === "" ? null : wholeNum(lr);
