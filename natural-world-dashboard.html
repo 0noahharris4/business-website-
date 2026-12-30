@@ -474,10 +474,14 @@
 
   .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 14px; }
   .page { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--paper); border: 1.5px solid var(--line); }
-  .page img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .page img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .pages:not(:empty) { margin-bottom: 20px; }
   .page .pg-x { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(22,41,30,.78); color: #fff; font: 700 18px/1 var(--body); cursor: pointer; }
   .page .pg-n { position: absolute; left: 6px; bottom: 6px; background: rgba(255,255,255,.92); border-radius: 999px; font: 700 12px var(--body); padding: 3px 8px; }
   .page.busy::after { content: "Uploading…"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(251,252,248,.8); font: 600 13px var(--body); color: var(--ink-soft); }
+  .pg-pick { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 14px; }
+  .pg-pick label.btn { margin: 0; cursor: pointer; }
+  #lgPdf:focus-visible ~ .pg-pick label[for="lgPdf"], #lgFiles:focus-visible ~ .pg-pick label[for="lgFiles"] { outline: 3px solid var(--leaf); outline-offset: 3px; }
   .page-add { aspect-ratio: 3 / 4; border-radius: 12px; border: 2px dashed #8fa597; background: #f7faf7; color: var(--leaf); font: 700 14px var(--body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; margin: 0; text-align: center; padding: 8px; }
   .page-add:hover { background: var(--leaf-tint); }
   .page-add .hint { font-size: 12.5px; }
@@ -504,12 +508,6 @@
   .fmt-bar button:hover { border-color: var(--leaf); }
   .fmt-bar .hint { font-size: 13px; }
   #gBody { min-height: 280px; font-size: 15.5px; }
-  .flags { display: grid; gap: 8px; margin-top: 8px; }
-  .flag { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; border: 1px solid #f0d49a; background: #fffaf0; border-radius: 12px; padding: 10px 12px; font-size: 14.5px; }
-  .flag.done { border-color: var(--line); background: var(--paper); color: var(--muted); }
-  .flag.done .flag-text { text-decoration: line-through; }
-  .flag-kind { font: 700 12px var(--body); padding: 3px 8px; border-radius: 999px; background: #fdebc8; color: #7a4705; white-space: nowrap; }
-  .flag.done .flag-kind { background: #f1f1ee; color: var(--muted); }
   .cover-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   .cover-box { width: 200px; height: 110px; border-radius: 12px; object-fit: cover; background: var(--leaf-tint); display: grid; place-items: center; font: 700 15px var(--display); color: var(--leaf-dark); border: 1.5px solid var(--line); flex: none; overflow: hidden; }
   img.cover-box { display: block; }
@@ -537,6 +535,7 @@
   .pv-tag { background: #fff7e6; color: #6b4300; border: 1px solid #f0d49a; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
   .pv-scroll { flex: 1; overflow-y: auto; }
   .pv-cover { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .lg-cover.top, .pv-cover.top { object-position: top; }
   .pv-cover.plain { display: grid; place-items: center; background: linear-gradient(135deg, var(--leaf) 0%, #2f9a63 60%, var(--sky-deep) 100%); color: #fff; font: 800 22px var(--display); }
   .pv-art { padding: 18px 18px 24px; }
   .pv-meta { color: var(--leaf); font-weight: 700; font-size: 12.5px; }
@@ -548,6 +547,11 @@
   .pv-body ul { margin: 8px 0 0; padding-left: 20px; }
   .pv-credit { margin: 14px 0 0; font-size: 12.5px; font-style: italic; color: var(--ink-soft); }
   .pv-note { margin-top: 14px; background: var(--leaf-tint); border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: var(--leaf-dark); }
+  .pv-pages { margin-top: 14px; }
+  .pv-pages b { font-size: 16px; }
+  .pv-pages span { color: var(--muted); font-size: 12.5px; margin-left: 8px; }
+  .pv-pages div { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 4px; }
+  .pv-pages img { width: 92px; height: 122px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); flex: none; }
   .pv-shop { margin-top: 16px; }
   .pv-shop h2 { font-size: 18px; }
   .pv-prods { display: flex; gap: 10px; overflow-x: auto; padding: 8px 0 4px; }
@@ -819,11 +823,11 @@
         <h2 id="editor-title">Add a product</h2>
         <form id="productForm" novalidate>
           <div class="form-grid">
-            <div class="wide"><label for="pName">Product name</label><input id="pName" maxlength="120" required placeholder="Organic SuperGreens Energizer"></div>
+            <div class="wide"><label for="pName">Product name <span class="hint">(optional, but customers only see it once it has a name)</span></label><input id="pName" maxlength="120" placeholder="Organic SuperGreens Energizer"></div>
             <div><label for="pBrand">Brand <span class="hint">(optional)</span></label><input id="pBrand" maxlength="80"></div>
             <div><label for="pSize">Size <span class="hint">(optional)</span></label><input id="pSize" maxlength="60" placeholder="7.5 oz powder"></div>
-            <div><label for="pPrice">Price</label><input id="pPrice" inputmode="decimal" placeholder="39.95" required></div>
-            <div><label for="pCat">Aisle <span class="hint">(no match? pick Other or add one)</span></label>
+            <div><label for="pPrice">Price <span class="hint">(optional)</span></label><input id="pPrice" inputmode="decimal" placeholder="39.95"></div>
+            <div><label for="pCat">Aisle <span class="hint">(optional, blank goes to Other)</span></label>
               <select id="pCat" style="width:100%"></select></div>
             <div class="wide new-aisle" id="newAisleBox" hidden>
               <label for="naName">New aisle name</label>
@@ -1154,16 +1158,22 @@
         <ul class="lg-list" id="lgList"></ul>
         <div class="lg-empty" id="lgEmpty" hidden>
           <b>No guides yet</b>
-          Upload photos of a pamphlet and the AI writes a first draft for you to check, or write a guide yourself.
+          Upload a PDF or photos of a pamphlet and the AI writes a first draft for you to check, or write a guide yourself.
         </div>
       </section>
 
       <section class="panel" id="lgUploadView" aria-labelledby="lg-up-title" hidden>
         <button class="linkbtn" type="button" data-lg-back>‹ All guides</button>
         <h1 id="lg-up-title" style="margin-top:8px">Upload a pamphlet</h1>
-        <p class="sub">Take a clear photo of each page, front and back. The AI writes a short guide in its own words, and nothing goes in the app until you've read it and pressed Publish.</p>
+        <p class="sub">Add the pamphlet as a PDF, or take a clear photo of each page. A PDF looks sharpest. The AI writes a short guide in its own words, and customers can open the pages too. Nothing goes in the app until you've read it and pressed Publish.</p>
         <div class="setup-box" id="lgAiOff" hidden>AI drafts aren't switched on yet (see LEARN-SETUP.md). You can still add the pages and write the guide yourself while looking at them.</div>
+        <input id="lgPdf" type="file" accept="application/pdf,.pdf" multiple class="sr">
         <input id="lgFiles" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple class="sr">
+        <div class="pg-pick" id="lgPick">
+          <label class="btn" for="lgPdf">Add a PDF</label>
+          <label class="btn ghost" for="lgFiles">Add photos</label>
+          <span class="hint" id="lgPickNote" role="status"></span>
+        </div>
         <div class="pages" id="lgPages"></div>
         <div class="stock-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
           <div>
@@ -1178,11 +1188,11 @@
         <ul class="ai-list">
           <li>✓ Writes a short guide in plain words, with headings and bullet points</li>
           <li>✓ Leaves out cure and treatment claims and dosing, and keeps safety warnings</li>
-          <li>✓ Flags anything it couldn't read or that you should double-check</li>
+          <li>✓ Customers can read your article and the pamphlet's own pages</li>
           <li>✓ Suggests matching products from your shop</li>
         </ul>
         <p class="error" id="lgUpError" role="alert" hidden></p>
-        <div class="working" id="lgWorking" role="status" hidden><span class="spinner" aria-hidden="true"></span>Reading the pages and writing a draft. This takes about 20 to 40 seconds…</div>
+        <div class="working" id="lgWorking" role="status" hidden><span class="spinner" aria-hidden="true"></span>Reading the pages and writing a draft. This takes about 20 to 60 seconds…</div>
         <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
           <button class="btn" type="button" id="lgDraftBtn" disabled>Write a draft from these pages</button>
           <button class="linkbtn" type="button" id="lgManualBtn">Skip the AI and write it myself</button>
@@ -1198,11 +1208,11 @@
           <aside class="src-panel" id="lgSrc" aria-label="Pamphlet pages">
             <img class="src-main" id="lgSrcMain" alt="Pamphlet page">
             <div class="src-thumbs" id="lgSrcThumbs"></div>
-            <p class="hint" style="font-size:13px;margin:8px 0 0">The pamphlet pages, for checking the draft. They're never shown in the app.</p>
+            <p class="hint" style="font-size:13px;margin:8px 0 0"><span id="lgSrcNote"></span></p>
           </aside>
 
           <form id="lgForm" novalidate>
-            <div class="ai-banner" id="lgAiBanner" hidden><span aria-hidden="true">✎</span><span>Drafted from the pamphlet pages. Read it against the photos, fix anything that's off, and work through the "Please check" list before you publish.</span></div>
+            <div class="ai-banner" id="lgAiBanner" hidden><span aria-hidden="true">✎</span><span>The AI wrote this from your pamphlet pages. Read it over and change anything you like before you publish.</span></div>
 
             <label for="gTitle">Title</label>
             <input id="gTitle" maxlength="100" placeholder="What probiotics do for your gut">
@@ -1234,6 +1244,11 @@
               </div>
             </div>
 
+            <div id="lgPagesOpt" hidden>
+              <label class="check"><input type="checkbox" id="gPages" checked> Show the pamphlet pages in the app</label>
+              <p class="hint" style="font-size:13.5px;margin:4px 0 0">Customers see them above the article and can zoom in to read them. Turn this off to keep them private.</p>
+            </div>
+
             <label for="gBody">Guide text</label>
             <div class="fmt-bar">
               <button type="button" id="gFmtH">Heading</button>
@@ -1242,11 +1257,6 @@
             </div>
             <textarea id="gBody" maxlength="12000" placeholder="## What they are&#10;Write a few short paragraphs. Leave a blank line between paragraphs.&#10;&#10;## Good to know&#10;- A bullet point&#10;- Another one"></textarea>
             <span class="count" id="gBodyInfo">About 1 min read</span>
-
-            <div id="lgFlagsWrap" hidden>
-              <label>Please check <span class="hint" id="lgFlagsLeft"></span></label>
-              <div class="flags" id="lgFlags"></div>
-            </div>
 
             <label for="gProdAdd">Products to show under the guide <span class="hint">up to 6</span></label>
             <div class="prod-chips">
@@ -1574,7 +1584,7 @@
       if (payload.action === "product_save") {
         const p = payload.product; let row = demoProducts.find((x) => x.id === p.id);
         if (!row) { row = { id: "demo-" + Date.now() }; demoProducts.push(row); }
-        Object.assign(row, p, { id: row.id, sort: Math.round(Number(p.sort) || 0), price: Number(p.price), qty: { ...(row.qty || {}), ...(p.qty || {}) } });
+        Object.assign(row, p, { id: row.id, sort: Math.round(Number(p.sort) || 0), price: p.price === null || p.price === "" ? null : Number(p.price), name: p.name || "Untitled product", category: p.category || "other", active: p.active && !!p.name, qty: { ...(row.qty || {}), ...(p.qty || {}) } });
         return { product: demoFresh(row) };
       }
       if (payload.action === "inventory_set" || payload.action === "inventory_adjust") {
@@ -1817,13 +1827,13 @@
   // ---------- Photo: shrink in the browser, then upload ----------
   let photo = null; // { blob, url }
 
-  async function shrink(file) {
+  async function shrink(file, max = 1600) {
     const url = URL.createObjectURL(file);
     try {
       const img = await new Promise((resolve, reject) => {
         const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = url;
       });
-      const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
       const c = document.createElement("canvas");
       c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
@@ -2212,6 +2222,8 @@
     return src ? `<img class="p-thumb" src="${esc(src)}" alt="">` : `<span class="p-thumb">No photo</span>`;
   };
 
+  const hasPrice = (p) => p.price !== null && p.price !== undefined && p.price !== "";
+
   // ---- Home screen: This week's picks ----
   // The Home screen lists featured products in the same order the app uses everywhere: display order, then A to Z.
   const homePicks = () => products.filter((p) => p.active && p.featured).sort(byAppOrder);
@@ -2294,7 +2306,7 @@
         <td><div class="p-name">${esc(p.name)}${p.featured ? '<span class="tag">Featured</span>' : ""}${p.active ? "" : '<span class="tag off">Hidden</span>'}</div>
             <div class="p-sub">${esc([p.brand, p.size, aisleName(p.category)].filter(Boolean).join(" · "))}</div></td>
         <td class="p-sub">${esc(p.sku || "—")}</td>
-        <td>${money(p.price)}</td>
+        <td>${hasPrice(p) ? money(p.price) : "—"}</td>
         <td>${stockCell(p, "florence")}</td>
         <td>${stockCell(p, "cincinnati")}</td>
         <td><button type="button" class="linkbtn" data-edit="${esc(p.id)}">Edit</button></td>
@@ -2304,7 +2316,7 @@
         ${thumb(p)}
         <div><div class="p-name">${esc(p.name)}${p.active ? "" : '<span class="tag off">Hidden</span>'}</div>
           <div class="p-sub">${esc([p.brand, p.size, aisleName(p.category), p.sku ? "SKU " + p.sku : ""].filter(Boolean).join(" · "))}</div>
-          <div>${money(p.price)} · <button type="button" class="linkbtn" data-edit="${esc(p.id)}">Edit</button></div></div>
+          <div>${hasPrice(p) ? money(p.price) : "No price"} · <button type="button" class="linkbtn" data-edit="${esc(p.id)}">Edit</button></div></div>
         <div class="stock-row"><div>Florence<br>${stockCell(p, "florence")}</div><div>Cincinnati<br>${stockCell(p, "cincinnati")}</div></div>
       </div>`).join("");
   }
@@ -2351,7 +2363,7 @@
     $("pName").value = p?.name || "";
     $("pBrand").value = p?.brand || "";
     $("pSize").value = p?.size || "";
-    $("pPrice").value = p ? Number(p.price).toFixed(2) : "";
+    $("pPrice").value = p && hasPrice(p) ? Number(p.price).toFixed(2) : "";
     fillAisleSelects(p?.category || "");
     hideNewAisle();
     $("pSku").value = p?.sku || "";
@@ -2434,10 +2446,11 @@
   $("productForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const err = $("productError"); err.hidden = true;
-    const price = Number(String($("pPrice").value).replace(/[$,\s]/g, ""));
-    if (!$("pName").value.trim()) { err.textContent = "Add a product name."; err.hidden = false; return; }
-    if (!Number.isFinite(price) || price < 0 || $("pPrice").value.trim() === "") { err.textContent = "Enter a price, like 39.95."; err.hidden = false; return; }
-    if (!$("pCat").value || $("pCat").value === NEW_AISLE) { err.textContent = 'Choose an aisle. If none fits, choose "Other" or add a new aisle.'; err.hidden = false; $("pCat").focus(); return; }
+    // Nothing is required. A blank price stays blank, a blank aisle goes to "Other", and a product without a name is saved but hidden.
+    const typedPrice = String($("pPrice").value).replace(/[$,\s]/g, "");
+    const price = typedPrice === "" ? null : Number(typedPrice);
+    if (price !== null && (!Number.isFinite(price) || price < 0)) { err.textContent = "That price doesn't look right. Use a number like 39.95, or leave it blank."; err.hidden = false; $("pPrice").focus(); return; }
+    if ($("pCat").value === NEW_AISLE) { err.textContent = "Finish adding the new aisle, or pick one from the list."; err.hidden = false; $("pCat").focus(); return; }
     let counts;
     try { counts = formCounts(); } catch (ex) { err.textContent = ex.message; err.hidden = false; return; }
     const btn = $("pSave"); btn.disabled = true; btn.textContent = pPhoto ? "Uploading photo…" : "Saving…";
@@ -2870,8 +2883,8 @@
       </div>
       <div class="switch-row">
         <div><b id="ordOnLbl">Let customers send pickup orders</b><span class="a-meta">${on
-          ? "Turn this off to show \"coming soon\" instead. Customers can still browse products, rewards and news."
-          : "Off: the app hides Reserve and the pickup list, and shows the message below on Home, Shop and the pickup list."}</span></div>
+          ? "Turn this off to hide ordering. Customers can still browse products, rewards and news."
+          : "Off: the app hides Reserve and the pickup list, and shows no ordering message on Home or Shop. The message below only appears if someone opens a saved pickup list."}</span></div>
         <button type="button" class="switch" role="switch" aria-checked="${on}" aria-labelledby="ordOnLbl" data-act="ordering"></button>
       </div>
       ${on ? "" : `
@@ -2895,7 +2908,7 @@
       }
     };
     card.querySelector('[data-act="ordering"]').addEventListener("click", () =>
-      run({ ordering_enabled: !on }, on ? "Ordering is now \"coming soon\" in the app." : "Ordering ahead is on. Customers can send pickup orders again."));
+      run({ ordering_enabled: !on }, on ? "Ordering is off and hidden in the app." : "Ordering ahead is on. Customers can send pickup orders again."));
     const msgBtn = card.querySelector('[data-act="soonMsg"]');
     if (msgBtn) msgBtn.addEventListener("click", () => run({ coming_soon_message: $("soonMsg").value }, "Message saved."));
     $("storeCards").classList.toggle("muted", !on);
@@ -3259,9 +3272,9 @@
   // =====================================================================
   const GUIDE_TOPICS = ["Gut health", "Vitamins and minerals", "Herbs", "Essential oils", "Sleep and stress", "Natural body care", "Food and nutrition", "Shopping tips", "General"];
   const GUIDE_STATE = { live: "Live in the app", draft: "Draft", removed: "Removed from app" };
-  const FLAG_KIND = { claim: "Health claim", unclear: "Couldn't read", check: "Double-check", safety: "Safety info" };
   const EDU_NOTICE = "For education only. This isn't medical advice. Talk with your doctor or pharmacist before starting a supplement, especially if you're pregnant, nursing, or take medication.";
-  const MAX_PAGES = 8;
+  const MAX_PAGES = 20;
+  const AI_PAGES = 12; // the AI reads this many; customers can see them all
   let guides = [];
   let guideAudience = 0;
   let guideAiReady = false;
@@ -3281,9 +3294,11 @@
   const errText = (ex, what) => (sessionExpired(ex) ? "Your session expired. Sign out and sign in again." : `${what}: ${ex.message || "something went wrong"}`);
   const toBase64 = (blob) => new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result).split(",")[1]); r.onerror = reject; r.readAsDataURL(blob); });
   const phones = (n) => `${n} ${n === 1 ? "phone" : "phones"}`;
+  const pageCover = (g) => !g.cover_url && !(g.cover_product && productPhoto(productById(g.cover_product)));
   function coverSrc(g) {
     if (g.cover_product) return productPhoto(productById(g.cover_product));
-    return g.cover_url || "";
+    if (g.cover_url) return g.cover_url;
+    return g.show_pages !== false ? ((g.source_photos || [])[0] || {}).url || "" : "";
   }
   function showMsg(id, text) { const el = $(id); el.textContent = text; el.hidden = !text; }
 
@@ -3319,7 +3334,7 @@
       const src = coverSrc(g);
       const when = st === "live" ? "Published " + shortDate(g.published_at) : "Updated " + shortDate(g.updated_at);
       return `<li class="lg-row">
-        ${src ? `<img class="lg-cover" src="${esc(src)}" alt="">` : `<div class="lg-cover">${esc(g.topic || "Guide")}</div>`}
+        ${src ? `<img class="lg-cover${pageCover(g) ? " top" : ""}" src="${esc(src)}" alt="">` : `<div class="lg-cover">${esc(g.topic || "Guide")}</div>`}
         <div>
           <div class="lg-title" data-edit="${esc(g.id)}">${esc(g.title)}</div>
           <div class="lg-meta"><span class="pill ${st}">${GUIDE_STATE[st]}</span><span>${esc(g.topic || "General")}</span><span>${esc(when)}</span>
@@ -3333,7 +3348,9 @@
   }
 
   // ---------- Pamphlet upload ----------
+  let lgSession = 0; // goes up each time a new upload is started
   function startUpload() {
+    lgSession++;
     lgPages = [];
     $("lgBrand").value = "";
     $("lgTopicHint").value = "";
@@ -3352,23 +3369,110 @@
         ${p.url ? `<img src="${esc(p.url)}" alt="Page ${i + 1}">` : ""}
         <span class="pg-n">Page ${i + 1}</span>
         <button type="button" class="pg-x" data-i="${i}" aria-label="Remove page ${i + 1}">×</button></div>`).join("")
-      + (lgPages.length < MAX_PAGES ? `<label class="page-add" for="lgFiles"><span style="font-size:28px;line-height:1" aria-hidden="true">+</span>${lgPages.length ? "Add another page" : "Add pamphlet photos"}<span class="hint">Front and back, up to ${MAX_PAGES} pages</span></label>` : "");
+;
+    $("lgPick").querySelectorAll("label").forEach((l) => { l.hidden = lgPages.length >= MAX_PAGES; });
+    $("lgPickNote").textContent = lgPages.length > AI_PAGES && guideAiReady
+      ? `${lgPages.length} pages. Customers see them all; the AI reads the first ${AI_PAGES}.`
+      : `Up to ${MAX_PAGES} pages. You can mix PDFs and photos.`;
     wrap.querySelectorAll(".pg-x").forEach((b) => b.addEventListener("click", () => { lgPages.splice(Number(b.dataset.i), 1); renderPages(); }));
     const ready = lgPages.some((p) => p.path) && !lgPages.some((p) => p.busy);
     $("lgDraftBtn").disabled = !ready;
     $("lgManualBtn").disabled = lgPages.some((p) => p.busy);
   }
 
-  $("lgFiles").addEventListener("change", async (e) => {
-    const files = [...e.target.files].slice(0, MAX_PAGES - lgPages.length);
+  $("lgFiles").addEventListener("change", (e) => {
+    const files = [...e.target.files];
     e.target.value = "";
+    addFiles(files);
+  });
+  $("lgPdf").addEventListener("change", (e) => {
+    const files = [...e.target.files];
+    e.target.value = "";
+    addFiles(files);
+  });
+
+  // The PDF reader (Mozilla's pdf.js) is two files next to this page, loaded the first time a PDF is added.
+  let pdfLib = null;
+  function loadPdf() {
+    const at = (name) => new URL(name, location.href).href;
+    pdfLib = pdfLib || import(at("natural-world-pdf.js")).then((lib) => {
+      lib.GlobalWorkerOptions.workerSrc = at("natural-world-pdf-worker.js");
+      return lib;
+    }).catch(() => {
+      pdfLib = null;
+      throw new Error("The PDF reader didn't load. Check your internet connection and try again, or add photos instead.");
+    });
+    return pdfLib;
+  }
+
+  const isPdf = (f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+
+  async function addFiles(files) {
     showMsg("lgUpError", "");
-    await Promise.all(files.map(async (file) => {
+    const photos = [];
+    for (const f of files) {
+      if (isPdf(f)) await addPdf(f);
+      else if (lgPages.length < MAX_PAGES) photos.push(addPhoto(f));
+    }
+    await Promise.all(photos);
+  }
+
+  // Each PDF page becomes a sharp picture, so it works like a photo everywhere else (the AI, the editor and the app).
+  async function addPdf(file) {
+    const session = lgSession;
+    let doc = null, mine = [];
+    $("lgPickNote").textContent = "Opening the PDF…";
+    try {
+      const lib = await loadPdf();
+      doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+      if (session !== lgSession) return;
+      const count = Math.min(doc.numPages, MAX_PAGES - lgPages.length);
+      mine = Array.from({ length: count }, () => ({ url: "", path: null, busy: true }));
+      lgPages.push(...mine);
+      renderPages();
+      if (doc.numPages > count) showMsg("lgUpError", `This PDF has ${doc.numPages} pages. A guide holds up to ${MAX_PAGES}, so ${count ? `only the first ${count} were added` : "there was no room for it"}.`);
+      for (let i = 0; i < count; i++) {
+        if (!lgPages.includes(mine[i])) continue; // removed while it was loading
+        const pg = await doc.getPage(i + 1);
+        const base = pg.getViewport({ scale: 1 });
+        const viewport = pg.getViewport({ scale: 2400 / Math.max(base.width, base.height) });
+        const c = document.createElement("canvas");
+        c.width = Math.round(viewport.width); c.height = Math.round(viewport.height);
+        // "print" draws in one go, so it keeps working if they switch to another window.
+        await pg.render({ canvasContext: c.getContext("2d"), viewport, intent: "print", background: "#ffffff" }).promise;
+        let blob = null;
+        for (const q of [0.88, 0.75, 0.6]) {
+          blob = await new Promise((r) => c.toBlob(r, "image/jpeg", q));
+          if (blob && blob.size < 4.5 * 1024 * 1024) break;
+        }
+        c.width = c.height = 0;
+        pg.cleanup();
+        mine[i].url = URL.createObjectURL(blob);
+        renderPages();
+        const out = await callFn({ action: "guide_source_upload", data: await toBase64(blob) });
+        mine[i].path = out.path;
+        mine[i].busy = false;
+        renderPages();
+      }
+    } catch (ex) {
+      if (session !== lgSession) return;
+      lgPages = lgPages.filter((p) => !(mine.includes(p) && p.busy));
+      const why = ex && ex.name;
+      showMsg("lgUpError", why === "PasswordException" ? "That PDF is locked with a password. Save an unlocked copy, or add photos instead."
+        : why === "InvalidPDFException" ? "That PDF couldn't be opened. Try saving it again, or add photos instead."
+        : ex && ex.message ? errText(ex, "Couldn't add the PDF") : "Couldn't add the PDF. Try again, or add photos instead.");
+    } finally {
+      if (doc) doc.destroy();
+      renderPages();
+    }
+  }
+
+  async function addPhoto(file) {
       const page = { url: "", path: null, busy: true };
       lgPages.push(page);
       renderPages();
       try {
-        const small = await shrink(file);
+        const small = await shrink(file, 2200); // sharper than other photos, so customers can zoom in and read
         page.url = small.url;
         renderPages();
         const out = await callFn({ action: "guide_source_upload", data: await toBase64(small.blob) });
@@ -3379,8 +3483,7 @@
         showMsg("lgUpError", ex && ex.message ? errText(ex, "Couldn't add a photo") : "Couldn't read one of the photos. Try a JPG or PNG.");
       }
       renderPages();
-    }));
-  });
+  }
 
   $("lgDraftBtn").addEventListener("click", async () => {
     const paths = lgPages.filter((p) => p.path).map((p) => p.path);
@@ -3394,7 +3497,7 @@
       const cover = (draft.product_ids || []).find((id) => productPhoto(productById(id)));
       const { guide } = await callFn({ action: "guide_save", guide: {
         ...draft, source_photos: paths, show_notice: true, cover_product: cover || null,
-        flags: (draft.flags || []).map((f) => ({ ...f, done: false })),
+        flags: [], show_pages: true,
       }});
       guides.unshift(guide);
       renderGuides();
@@ -3416,10 +3519,9 @@
   function openGuide(g, extra = {}) {
     cur = g ? JSON.parse(JSON.stringify(g)) : {
       title: "", summary: "", topic: "General", body: "", credit: "", cover_url: null, cover_product: null,
-      product_ids: [], show_notice: true, source_photos: [], flags: [], status: "draft", ...extra,
+      product_ids: [], show_notice: true, show_pages: true, source_photos: [], status: "draft", ...extra,
     };
     cur.source_photos = cur.source_photos || [];
-    cur.flags = cur.flags || [];
     cur.product_ids = cur.product_ids || [];
     if (!GUIDE_TOPICS.includes(cur.topic) && cur.topic) $("gTopic").insertAdjacentHTML("afterbegin", `<option>${esc(cur.topic)}</option>`);
     $("gTitle").value = cur.title || "";
@@ -3428,7 +3530,7 @@
     $("gBody").value = cur.body || "";
     $("gCredit").value = cur.credit || "";
     $("gNotice").checked = cur.show_notice !== false;
-    $("gCoverMode").value = cur.cover_product ? "product" : cur.cover_url ? "upload" : (products.some(productPhoto) && !cur.id ? "product" : "plain");
+    $("gCoverMode").value = cur.cover_product ? "product" : cur.cover_url ? "upload" : (products.some(productPhoto) && !cur.id && !cur.source_photos.length ? "product" : "plain");
     fillCoverProducts();
     if (cur.cover_product) $("gCoverProd").value = cur.cover_product;
     $("gRead").checked = false;
@@ -3442,6 +3544,9 @@
     const src = cur.source_photos.filter((s) => s.url);
     $("lgSrc").hidden = !src.length;
     $("lgEditGrid").classList.toggle("no-src", !src.length);
+    $("lgPagesOpt").hidden = !cur.source_photos.length;
+    $("gPages").checked = cur.show_pages !== false;
+    pagesNote();
     $("lgSrcThumbs").innerHTML = src.length > 1 ? src.map((s, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="Page ${i + 1}"><img src="${esc(s.url)}" alt=""></button>`).join("") : "";
     if (src.length) $("lgSrcMain").src = src[0].url;
     $("lgSrcThumbs").querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => {
@@ -3450,13 +3555,17 @@
     }));
 
     renderCover();
-    renderFlags();
     renderProdChips();
     updateCounts();
     refreshEditor();
     lgDirty = false;
     lgView("Edit");
   }
+
+  // The pamphlet's pages show in the app with the article, unless the owner switches them off.
+  const pagesOn = () => !!(cur && cur.source_photos.length && $("gPages").checked);
+  function pagesNote() { $("lgSrcNote").textContent = pagesOn() ? "Your pamphlet pages. Customers can open these from the guide." : "Your pamphlet pages. Only you can see them."; }
+  $("gPages").addEventListener("change", () => { lgDirty = true; pagesNote(); renderCover(); });
 
   // Parts of the editor that change when the guide is saved, published or removed.
   function refreshEditor() {
@@ -3517,27 +3626,12 @@
     let src = "";
     if (mode === "product") src = productPhoto(productById($("gCoverProd").value));
     if (mode === "upload") src = cur.cover_url || "";
+    if (mode === "plain" && pagesOn()) src = (cur.source_photos[0] || {}).url || "";
+    $("gCoverMode").querySelector('option[value="plain"]').textContent = pagesOn() ? "First pamphlet page" : "No photo (green topic header)";
     $("gCoverBox").innerHTML = src
-      ? `<img src="${esc(src)}" alt="Cover photo" style="width:100%;height:100%;object-fit:cover;display:block">`
+      ? `<img src="${esc(src)}" alt="Cover photo" style="width:100%;height:100%;object-fit:cover;object-position:${mode === "plain" ? "top" : "center"};display:block">`
       : esc(mode === "plain" ? $("gTopic").value : mode === "upload" ? "No photo yet" : "Pick a product");
     $("gCoverPick").textContent = mode === "upload" && cur.cover_url ? "Choose a different photo" : "Choose a photo";
-  }
-
-  function renderFlags() {
-    const flags = cur.flags;
-    $("lgFlagsWrap").hidden = !flags.length;
-    const left = flags.filter((f) => !f.done).length;
-    $("lgFlagsLeft").textContent = left ? `${left} left` : "all done";
-    $("lgFlags").innerHTML = flags.map((f, i) => `<div class="flag${f.done ? " done" : ""}">
-        <span class="flag-kind">${esc(FLAG_KIND[f.type] || "Double-check")}</span>
-        <span class="flag-text">${esc(f.text)}</span>
-        <button type="button" class="btn ghost small" data-i="${i}" aria-pressed="${!!f.done}">${f.done ? "Undo" : "Done"}</button></div>`).join("");
-    $("lgFlags").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-      const f = cur.flags[Number(b.dataset.i)];
-      f.done = !f.done;
-      lgDirty = true;
-      renderFlags();
-    }));
   }
 
   function renderProdChips() {
@@ -3627,13 +3721,13 @@
       product_ids: cur.product_ids,
       show_notice: $("gNotice").checked,
       source_photos: cur.source_photos.map((s) => s.path),
-      flags: cur.flags,
+      flags: [],
+      show_pages: $("gPages").checked,
     };
   }
 
   function keepGuide(g) {
-    const flags = cur.flags;
-    cur = { ...g, flags: g.flags || flags, source_photos: g.source_photos || [], product_ids: g.product_ids || [] };
+    cur = { ...g, source_photos: g.source_photos || [], product_ids: g.product_ids || [] };
     const i = guides.findIndex((x) => x.id === g.id);
     if (i >= 0) guides[i] = g; else guides.unshift(g);
     lgDirty = false;
@@ -3671,9 +3765,7 @@
     $("lgDelConfirm").hidden = true;
     const g = collectGuide();
     if (!g.title) return showMsg("lgEdError", "Give the guide a title first.");
-    if (!g.body.trim()) return showMsg("lgEdError", "Add the guide text before publishing.");
-    const left = cur.flags.filter((f) => !f.done).length;
-    if (left) return showMsg("lgEdError", `Work through the "Please check" list first: ${left} ${left === 1 ? "item is" : "items are"} left. Press Done on each one once you've checked it.`);
+    if (!g.body.trim() && !pagesOn()) return showMsg("lgEdError", "Add the guide text, or switch on the pamphlet pages, before publishing.");
     if (!$("lgReadWrap").hidden && !$("gRead").checked) return showMsg("lgEdError", "Tick the box to confirm you've read the draft against the pamphlet.");
     if (cur.id && guideState(cur) === "live") {
       const done = busy($("lgPublishBtn"), "Saving…");
@@ -3763,7 +3855,8 @@
   $("lgPreviewBtn").addEventListener("click", () => {
     const g = collectGuide();
     const mode = $("gCoverMode").value;
-    const src = mode === "product" ? productPhoto(productById(g.cover_product)) : mode === "upload" ? g.cover_url : "";
+    const src = mode === "product" ? productPhoto(productById(g.cover_product)) : mode === "upload" ? g.cover_url : pagesOn() ? cur.source_photos[0].url : "";
+    const pages = pagesOn() ? cur.source_photos.filter((x) => x.url) : [];
     const prods = g.product_ids.map(productById).filter(Boolean);
     const opener = document.activeElement;
     const ov = document.createElement("div");
@@ -3774,17 +3867,18 @@
     ov.innerHTML = `<div class="pv-phone"><div class="pv-screen">
         <div class="pv-bar"><span class="pv-back">‹ Learn</span><span class="pv-tag">Preview</span></div>
         <div class="pv-scroll">
-          ${src ? `<img class="pv-cover" src="${esc(src)}" alt="">` : `<div class="pv-cover plain">${esc(g.topic)}</div>`}
+          ${src ? `<img class="pv-cover${mode === "plain" ? " top" : ""}" src="${esc(src)}" alt="">` : `<div class="pv-cover plain">${esc(g.topic)}</div>`}
           <div class="pv-art">
-            <div class="pv-meta">${esc(g.topic)} · ${readMinutes(g.body)} min read</div>
+            <div class="pv-meta">${esc(g.topic)}${g.body.trim() ? ` · ${readMinutes(g.body)} min read` : ""}</div>
             <h1>${esc(g.title || "Untitled guide")}</h1>
             ${g.summary ? `<div class="pv-by">${esc(g.summary)}</div>` : ""}
-            <div class="pv-body">${guideHtml(g.body)}</div>
+            ${pages.length ? `<div class="pv-pages"><b>The pamphlet</b><span>${pages.length} ${pages.length === 1 ? "page" : "pages"} · tap to read</span><div>${pages.map((x, i) => `<img src="${esc(x.url)}" alt="Page ${i + 1}">`).join("")}</div></div>` : ""}
+            ${g.body.trim() || !pages.length ? `<div class="pv-body">${guideHtml(g.body)}</div>` : ""}
             ${g.credit ? `<p class="pv-credit">${esc(g.credit)}</p>` : ""}
             ${g.show_notice ? `<div class="pv-note">${esc(EDU_NOTICE)}</div>` : ""}
             ${prods.length ? `<div class="pv-shop"><h2>Shop this guide</h2><div class="pv-prods">${prods.map((p) => {
               const img = productPhoto(p);
-              return `<div class="pv-prod">${img ? `<img src="${esc(img)}" alt="">` : `<span class="noimg"></span>`}<div>${esc(p.name)}<br><span style="font-weight:600;color:var(--leaf)">${money(p.price)}</span></div></div>`;
+              return `<div class="pv-prod">${img ? `<img src="${esc(img)}" alt="">` : `<span class="noimg"></span>`}<div>${esc(p.name)}<br><span style="font-weight:600;color:var(--leaf)">${hasPrice(p) ? money(p.price) : ""}</span></div></div>`;
             }).join("")}</div></div>` : ""}
           </div>
         </div>
