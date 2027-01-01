@@ -1111,7 +1111,7 @@
               <label for="rTerms">Conditions for using the reward <span class="hint">(optional)</span></label>
               <textarea id="rTerms" maxlength="200" rows="3" placeholder="Good on one purchase over $50. Can be used with the 10% discount."></textarea>
               <span class="count" id="rTermsCount">0 / 200</span>
-              <p class="hint" style="margin:4px 0 0">Minimum purchase, which discounts it works with, or anything it can't be used for. Customers see it on their card, and staff see it before they use a reward.</p>
+              <p class="hint" style="margin:4px 0 0">Minimum purchase, which discounts it works with, or anything it can't be used for. Start with "with", "when" or "if" to carry on the reward sentence. Customers see it on their card, and staff see it before they use a reward.</p>
             </div>
 
             <label for="rRule">How customers earn a stamp</label>
@@ -1139,7 +1139,7 @@
             <ul class="rw-steps">
               <li><b>Shop in store</b><span id="rwRule"></span></li>
               <li><b>Get a stamp</b>Show this card at checkout and we'll scan it.</li>
-              <li><b>Earn your reward</b><span id="rwEvery"></span><span id="rwTerms" style="display:block;margin-top:2px;font-size:13px;white-space:pre-line"></span></li>
+              <li><b>Earn your reward</b><span id="rwEvery"></span></li>
             </ul>
           </div>
           <p class="preview-note">How the Rewards tab looks in the app, with 3 stamps collected.</p>
@@ -3225,6 +3225,16 @@
     o.textContent = `${n} stamps`;
     $("rStamps").appendChild(o);
   }
+  // Fits the conditions into the sentence about the reward. Keep in step with mnw-app/src/utils/rewardText.ts.
+  function rewardParts(reward, terms) {
+    const r = String(reward || "").trim().replace(/\.+$/, "");
+    const t = String(terms || "").trim().replace(/\s+/g, " ");
+    if (!t) return { reward: r, extra: "" };
+    if (/^(with|when|if|after|before|plus|and|while|except|excluding)\b/i.test(t) || /^[a-z]/.test(t)) {
+      return { reward: `${r} ${t[0].toLowerCase()}${t.slice(1).replace(/\.+$/, "")}`, extra: "" };
+    }
+    return { reward: r, extra: /[.!?]$/.test(t) ? t : `${t}.` };
+  }
   function fillRewards() {
     const r = rewardSettings || { stamps_for_reward: 10, reward_text: "$10 off", earn_rule: "Spend $10 or more in one visit, at either store." };
     $("rewardsForm").hidden = false;
@@ -3237,14 +3247,13 @@
   }
   function updateRewardsPreview() {
     const n = Number($("rStamps").value) || 10;
-    const reward = $("rReward").value.trim() || "your reward";
+    const { reward, extra } = rewardParts($("rReward").value.trim() || "your reward", $("rTerms").value);
     const rule = $("rRule").value.trim() || "How customers earn a stamp.";
     $("rwSub").textContent = `Collect a stamp each visit. Fill your card to earn ${reward}.`;
     $("rwCount").textContent = `${Math.min(3, n)}/${n}`;
     $("rwStamps").innerHTML = Array.from({ length: n }, (_, i) => `<span class="rw-stamp ${i < 3 ? "on" : ""}">${i < 3 ? "✓" : ""}</span>`).join("");
     $("rwRule").textContent = rule;
-    $("rwEvery").textContent = `Every ${n} stamps gets you ${reward}.`;
-    $("rwTerms").textContent = $("rTerms").value.trim();
+    $("rwEvery").textContent = `Every ${n} stamps gets you ${reward}.${extra ? " " + extra : ""}`;
     $("rTermsCount").textContent = `${$("rTerms").value.length} / 200`;
     $("rRewardCount").textContent = `${$("rReward").value.length} / 40`;
     $("rRuleCount").textContent = `${$("rRule").value.length} / 160`;
@@ -3979,6 +3988,7 @@
       return;
     }
     const c = scanCard;
+    const rw = rewardParts(c.rewardText, c.rewardTerms);
     const dots = Array.from({ length: c.stampsForReward }, (_, i) =>
       `<span class="sc-stamp${i < c.stamps ? " on" : ""}${i === scanNewStamp ? " new" : ""}">${i < c.stamps ? "✓" : ""}</span>`).join("");
     const last = c.lastStampAt
@@ -3988,10 +3998,10 @@
     area.innerHTML = `<div class="sc-card" id="scanCardBox">
         <div class="sc-head"><span class="sc-code">${esc(fmtCode(c.code))}</span><span class="sc-count">${c.stamps} of ${c.stampsForReward} stamps</span></div>
         <div class="sc-stamps" aria-hidden="true">${dots}</div>
-        ${c.rewards > 0 ? `<div class="sc-reward"><span aria-hidden="true">🎉</span><div>${c.rewards === 1 ? "Reward ready" : c.rewards + " rewards ready"}: ${esc(c.rewardText)}${c.rewardTerms ? `<small class="sc-terms">${esc(c.rewardTerms)}</small>` : ""}</div></div>` : ""}
+        ${c.rewards > 0 ? `<div class="sc-reward"><span aria-hidden="true">🎉</span><div>${c.rewards === 1 ? "Reward ready" : c.rewards + " rewards ready"}: ${esc(rw.reward)}${rw.extra ? `<small class="sc-terms">${esc(rw.extra)}</small>` : ""}</div></div>` : ""}
         <div class="sc-meta">${esc(last)} · ${c.lifetime} ${c.lifetime === 1 ? "stamp" : "stamps"} all time</div>
         ${scanMsg ? scanMsgHtml(scanMsg) : waiting ? scanMsgHtml({ kind: "warn", text: `Already got a stamp on this visit. The next one is available in ${c.stampWaitMinutes} min.` }) : ""}
-        ${scanConfirm ? `<div class="sc-confirm"><p>Use 1 reward (${esc(c.rewardText)}) now? Take it off their total at the register.</p>${c.rewardTerms ? `<p><b>Check first:</b> ${esc(c.rewardTerms)}</p>` : ""}
+        ${scanConfirm ? `<div class="sc-confirm"><p>Use 1 reward (${esc(rw.reward)}) now? Take it off their total at the register.</p>${rw.extra ? `<p><b>Check first:</b> ${esc(rw.extra)}</p>` : ""}
           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="scanRedeemYes">Yes, use it</button><button class="btn ghost" type="button" id="scanRedeemNo">Not now</button></div></div>` : ""}
         <div class="sc-actions">
           <button class="btn" type="button" id="scanStampBtn"${waiting || scanBusy ? " disabled" : ""}>+ Add stamp</button>
@@ -4057,10 +4067,10 @@
       if (action === "rewards_stamp") {
         scanNewStamp = res.earned ? -1 : res.card.stamps - 1;
         scanMsg = res.earned
-          ? { kind: "ok", text: `Card full! They earned ${res.card.rewardText}. They can use it now or save it for next time.` }
+          ? { kind: "ok", text: `Card full! They earned ${rewardParts(res.card.rewardText, res.card.rewardTerms).reward}. They can use it now or save it for next time.` }
           : { kind: "ok", text: `Stamp added: ${res.card.stamps} of ${res.card.stampsForReward}.` };
       } else {
-        scanMsg = { kind: "ok", text: `Reward used: ${res.card.rewardText}. Remember to take it off their total at the register.` };
+        scanMsg = { kind: "ok", text: `Reward used: ${rewardParts(res.card.rewardText, res.card.rewardTerms).reward}. Remember to take it off their total at the register.` };
       }
       loadScanToday();
     } catch (ex) {
