@@ -603,6 +603,7 @@
   @keyframes scpop { 0% { transform: scale(.4); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
   .sc-reward { display: flex; align-items: center; gap: 12px; background: #fff4d6; border: 2px solid #f0c64a; border-radius: 14px; padding: 12px 16px; margin-top: 14px; font-weight: 700; color: #6b4b00; }
   .sc-reward span { font-size: 24px; }
+  .sc-terms { display: block; font-weight: 500; font-size: 14.5px; margin-top: 2px; white-space: pre-line; }
   .sc-meta { color: var(--ink-soft); font-size: 14.5px; margin-top: 10px; }
   .sc-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
   .sc-actions .btn { font-size: 17px; padding: 14px 22px; }
@@ -1106,11 +1107,18 @@
             <input id="rReward" maxlength="40" placeholder="$10 off" required>
             <span class="count" id="rRewardCount">0 / 40</span>
 
+            <div id="rTermsBox">
+              <label for="rTerms">Conditions for using the reward <span class="hint">(optional)</span></label>
+              <textarea id="rTerms" maxlength="200" rows="3" placeholder="Good on one purchase over $50. Can be used with the 10% discount."></textarea>
+              <span class="count" id="rTermsCount">0 / 200</span>
+              <p class="hint" style="margin:4px 0 0">Minimum purchase, which discounts it works with, or anything it can't be used for. Customers see it on their card, and staff see it before they use a reward.</p>
+            </div>
+
             <label for="rRule">How customers earn a stamp</label>
             <input id="rRule" maxlength="160" placeholder="Spend $10 or more in one visit, at either store." required>
             <span class="count" id="rRuleCount">0 / 160</span>
 
-            <p class="r-note">Customers keep the stamps they already have. If you lower the number of stamps, anyone already at or past the new number earns their reward on their next stamp. One stamp per visit stays the rule.</p>
+            <p class="r-note">Changes apply to every card, including rewards customers have already earned but not used yet. Customers keep the stamps they already have. If you lower the number of stamps, anyone already at or past the new number earns their reward on their next stamp. One stamp per visit stays the rule.</p>
             <p class="error" id="rewardsError" role="alert" hidden></p>
             <div class="actions">
               <button class="btn" type="submit" id="rSave">Save rewards</button>
@@ -1131,7 +1139,7 @@
             <ul class="rw-steps">
               <li><b>Shop in store</b><span id="rwRule"></span></li>
               <li><b>Get a stamp</b>Show this card at checkout and we'll scan it.</li>
-              <li><b>Earn your reward</b><span id="rwEvery"></span></li>
+              <li><b>Earn your reward</b><span id="rwEvery"></span><span id="rwTerms" style="display:block;margin-top:2px;font-size:13px;white-space:pre-line"></span></li>
             </ul>
           </div>
           <p class="preview-note">How the Rewards tab looks in the app, with 3 stamps collected.</p>
@@ -1482,7 +1490,7 @@
     { store: "cincinnati", orders_open: true, wait_minutes: 20, pause_message: "", updated_at: null },
   ];
   const demoApp = { ordering_enabled: true, coming_soon_message: "", show_prices: true, updated_at: null };
-  const demoRewards = { stamps_for_reward: 10, reward_text: "$10 off", earn_rule: "Spend $10 or more in one visit, at either store.", updated_at: null };
+  const demoRewards = { stamps_for_reward: 10, reward_text: "$10 off", earn_rule: "Spend $10 or more in one visit, at either store.", reward_terms: "", updated_at: null };
 
   function store(key, val) { try { val == null ? sessionStorage.removeItem(key) : sessionStorage.setItem(key, val); } catch {} }
   function load(key) { try { return sessionStorage.getItem(key); } catch { return null; } }
@@ -1492,7 +1500,7 @@
     if (DEMO) {
       await new Promise((r) => setTimeout(r, 500));
       if (payload.action === "stats") return { subscribers: 0 };
-      if (payload.action === "settings") return { stores: demoStores, rewards: demoRewards, app: { ...demoApp }, appReady: true };
+      if (payload.action === "settings") return { stores: demoStores, rewards: demoRewards, termsReady: true, app: { ...demoApp }, appReady: true };
       if (payload.action === "app_settings_save") {
         for (const k of ["ordering_enabled", "coming_soon_message", "show_prices"]) if (payload[k] !== undefined) demoApp[k] = payload[k];
         demoApp.updated_at = new Date().toISOString();
@@ -1505,7 +1513,7 @@
         return { store: { ...s } };
       }
       if (payload.action === "reward_settings_save") {
-        Object.assign(demoRewards, { stamps_for_reward: payload.stamps_for_reward, reward_text: payload.reward_text, earn_rule: payload.earn_rule, updated_at: new Date().toISOString() });
+        Object.assign(demoRewards, { stamps_for_reward: payload.stamps_for_reward, reward_text: payload.reward_text, earn_rule: payload.earn_rule, reward_terms: payload.reward_terms || "", updated_at: new Date().toISOString() });
         return { rewards: { ...demoRewards } };
       }
       if (payload.action === "gallery") return { photos: demoGallery.slice().sort((a, b) => a.sort_order - b.sort_order), max: 60 };
@@ -1551,7 +1559,7 @@
       if (payload.action === "rewards_scan" || payload.action === "rewards_stamp" || payload.action === "rewards_redeem") {
         const code = String(payload.code || "").toUpperCase().replace(/^MNW:/, "").replace(/[^A-Z0-9]/g, "");
         const m = demoMembers.find((x) => x.code === code);
-        const view = () => ({ ...m, stampsForReward: demoRewards.stamps_for_reward, rewardText: demoRewards.reward_text, stampWaitMinutes: 0, history: [] });
+        const view = () => ({ ...m, stampsForReward: demoRewards.stamps_for_reward, rewardText: demoRewards.reward_text, rewardTerms: demoRewards.reward_terms, stampWaitMinutes: 0, history: [] });
         if (!m) throw new Error("That rewards card wasn't found. In demo mode, try ABCD2345.");
         if (payload.action === "rewards_stamp") {
           m.stamps += 1; m.lifetime += 1; m.lastStampAt = new Date().toISOString(); m.lastStore = payload.store;
@@ -2775,6 +2783,7 @@
   const waitText = (m) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} hr ${m % 60} min` : `${m / 60} ${m === 60 ? "hour" : "hours"}`);
   let storeSettings = [];
   let rewardSettings = null;
+  let termsReady = false; // true once reward-terms.sql has been run
   let hoursReady = true;
 
   // Store hours (Eastern time) used for the automatic pause. Keep in step with
@@ -2827,6 +2836,7 @@
       const res = await callFn({ action: "settings" });
       storeSettings = res.stores || [];
       rewardSettings = res.rewards || null;
+      termsReady = !!res.termsReady;
       hoursReady = res.hoursReady !== false;
       appSettings = res.app || null;
       appReady = res.appReady === true;
@@ -3221,6 +3231,8 @@
     $("rStamps").value = String(r.stamps_for_reward);
     $("rReward").value = r.reward_text;
     $("rRule").value = r.earn_rule;
+    $("rTerms").value = r.reward_terms || "";
+    $("rTermsBox").hidden = !termsReady;
     updateRewardsPreview();
   }
   function updateRewardsPreview() {
@@ -3232,10 +3244,12 @@
     $("rwStamps").innerHTML = Array.from({ length: n }, (_, i) => `<span class="rw-stamp ${i < 3 ? "on" : ""}">${i < 3 ? "✓" : ""}</span>`).join("");
     $("rwRule").textContent = rule;
     $("rwEvery").textContent = `Every ${n} stamps gets you ${reward}.`;
+    $("rwTerms").textContent = $("rTerms").value.trim();
+    $("rTermsCount").textContent = `${$("rTerms").value.length} / 200`;
     $("rRewardCount").textContent = `${$("rReward").value.length} / 40`;
     $("rRuleCount").textContent = `${$("rRule").value.length} / 160`;
   }
-  ["rStamps", "rReward", "rRule"].forEach((id) =>
+  ["rStamps", "rReward", "rTerms", "rRule"].forEach((id) =>
     $(id).addEventListener("input", () => {
       $("rSaved").textContent = "";
       updateRewardsPreview();
@@ -3253,7 +3267,7 @@
     btn.disabled = true;
     btn.textContent = "Saving…";
     try {
-      const res = await callFn({ action: "reward_settings_save", stamps_for_reward: Number($("rStamps").value), reward_text, earn_rule });
+      const res = await callFn({ action: "reward_settings_save", stamps_for_reward: Number($("rStamps").value), reward_text, earn_rule, ...(termsReady ? { reward_terms: $("rTerms").value.trim() } : {}) });
       rewardSettings = res.rewards;
       fillRewards();
       $("rSaved").textContent = "Saved. Customers see it the next time they open their card.";
@@ -3974,10 +3988,10 @@
     area.innerHTML = `<div class="sc-card" id="scanCardBox">
         <div class="sc-head"><span class="sc-code">${esc(fmtCode(c.code))}</span><span class="sc-count">${c.stamps} of ${c.stampsForReward} stamps</span></div>
         <div class="sc-stamps" aria-hidden="true">${dots}</div>
-        ${c.rewards > 0 ? `<div class="sc-reward"><span aria-hidden="true">🎉</span>${c.rewards === 1 ? "Reward ready" : c.rewards + " rewards ready"}: ${esc(c.rewardText)}</div>` : ""}
+        ${c.rewards > 0 ? `<div class="sc-reward"><span aria-hidden="true">🎉</span><div>${c.rewards === 1 ? "Reward ready" : c.rewards + " rewards ready"}: ${esc(c.rewardText)}${c.rewardTerms ? `<small class="sc-terms">${esc(c.rewardTerms)}</small>` : ""}</div></div>` : ""}
         <div class="sc-meta">${esc(last)} · ${c.lifetime} ${c.lifetime === 1 ? "stamp" : "stamps"} all time</div>
         ${scanMsg ? scanMsgHtml(scanMsg) : waiting ? scanMsgHtml({ kind: "warn", text: `Already got a stamp on this visit. The next one is available in ${c.stampWaitMinutes} min.` }) : ""}
-        ${scanConfirm ? `<div class="sc-confirm"><p>Use 1 reward (${esc(c.rewardText)}) now? Take it off their total at the register.</p>
+        ${scanConfirm ? `<div class="sc-confirm"><p>Use 1 reward (${esc(c.rewardText)}) now? Take it off their total at the register.</p>${c.rewardTerms ? `<p><b>Check first:</b> ${esc(c.rewardTerms)}</p>` : ""}
           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="scanRedeemYes">Yes, use it</button><button class="btn ghost" type="button" id="scanRedeemNo">Not now</button></div></div>` : ""}
         <div class="sc-actions">
           <button class="btn" type="button" id="scanStampBtn"${waiting || scanBusy ? " disabled" : ""}>+ Add stamp</button>
@@ -4370,7 +4384,7 @@
 
   const toCard = (m) => m && ({
     code: m.code, stamps: m.stamps, rewards: m.rewards, lifetime: m.lifetime,
-    stampsForReward: m.stampsForReward, rewardText: m.rewardText, lastStampAt: m.lastStampAt, lastStore: m.lastStore || null,
+    stampsForReward: m.stampsForReward, rewardText: m.rewardText, rewardTerms: m.rewardTerms || "", lastStampAt: m.lastStampAt, lastStore: m.lastStore || null,
     stampWaitMinutes: m.lastStampAt ? Math.max(0, Math.ceil(STAMP_WAIT_MIN - (Date.now() - new Date(m.lastStampAt).getTime()) / 60000)) : 0,
   });
 
